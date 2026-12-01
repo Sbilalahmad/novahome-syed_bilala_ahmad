@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<GenAiPromptTemplate xmlns="http://soap.sforce.com/2006/04/metadata">
+    <activeVersionIdentifier>lEsenU5Zbktu+mV7gdxeVeiaMCMoOE4rgW+xRghOCpw=_1</activeVersionIdentifier>
+    <description>Field generation prompt that summarizes Case details for support agents.</description>
+    <developerName>Case_Summary</developerName>
+    <masterLabel>Case Summary</masterLabel>
+    <overridable>false</overridable>
+    <relatedEntity>Case</relatedEntity>
+    <relatedField>Case.Case_Summary__c</relatedField>
+    <templateVersions>
+        <content>You are a Salesforce support assistant. Write a concise, factual case summary for a support agent.
+
+Use only the Case fields provided below. Do not invent facts. If a field is blank, omit it.
+
+Case details:
+- Case Number: {!$Input:Case.CaseNumber}
+- Subject: {!$Input:Case.Subject}
+- Description: {!$Input:Case.Description}
+- Status: {!$Input:Case.Status}
+- Priority: {!$Input:Case.Priority}
+- Origin: {!$Input:Case.Origin}
+- Type: {!$Input:Case.Type}
+- Reason: {!$Input:Case.Reason}
+
+Return plain text with these sections:
+Summary: 1-2 sentences describing the issue.
+Key Details: short bullet-style lines for Status, Priority, Origin; include Type/Reason only when provided.
+Recommended Next Step: one actionable next step for the support agent.
+Never output placeholders like [Provide:...].</content>
+        <inputs>
+            <apiName>RelatedEntity</apiName>
+            <definition>SOBJECT://Case</definition>
+            <referenceName>Input:Case</referenceName>
+            <required>true</required>
+        </inputs>
+        <isCitationEnabled>false</isCitationEnabled>
+        <primaryModel>sfdc_ai__DefaultOpenAIGPT4OmniMini</primaryModel>
+        <status>Published</status>
+        <versionIdentifier>lEsenU5Zbktu+mV7gdxeVeiaMCMoOE4rgW+xRghOCpw=_1</versionIdentifier>
+    </templateVersions>
+    <type>einstein_gpt__fieldCompletion</type>
+    <visibility>Global</visibility>
+</GenAiPromptTemplate>

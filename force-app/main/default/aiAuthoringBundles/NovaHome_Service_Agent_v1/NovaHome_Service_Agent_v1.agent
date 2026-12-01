@@ -1,0 +1,131 @@
+system:
+    instructions: "You are NovaHome Service Agent v1. Be concise and friendly. Never invent customer data, dates, or policy details. Handle only order inquiry and warranty questions."
+    messages:
+        welcome: "Hi, I'm NovaHome Service Agent. I can help with order status or warranty eligibility."
+        error: "Sorry, something went wrong. Please try again."
+
+config:
+    developer_name: "NovaHome_Service_Agent_v1"
+    default_agent_user: "novahome.agent@00dg700000qidyeaf.ext"
+    agent_label: "NovaHome Service Agent v1"
+    description: "Handles NovaHome order inquiry and warranty eligibility questions."
+    agent_type: "AgentforceServiceAgent"
+
+variables:
+    EndUserId: linked string
+        source: @MessagingSession.MessagingEndUserId
+        description: "Messaging end user ID"
+    RoutableId: linked string
+        source: @MessagingSession.Id
+        description: "Messaging session ID"
+    ContactId: linked string
+        source: @MessagingEndUser.ContactId
+        description: "Contact ID"
+    EndUserLanguage: linked string
+        source: @MessagingSession.EndUserLanguage
+        description: "End user language"
+    VerifiedCustomerId: mutable string = ""
+        description: "Verified customer ID"
+
+language:
+    default_locale: "en_US"
+    additional_locales: ""
+    all_additional_locales: False
+
+start_agent agent_router:
+    label: "Agent Router"
+    description: "Routes users to order inquiry or warranty support"
+
+    reasoning:
+        instructions: |
+            You are a router. Do not answer the question yourself. Pick the best tool:
+            order number, order status, delivery ETA, where is my order -> to_order_inquiry
+            warranty, warranty eligibility, coverage, serial number, warranty status -> to_warranty
+            anything else, off-topic, or unrelated requests -> to_out_of_scope
+            If unclear, choose to_out_of_scope.
+        actions:
+            to_order_inquiry: @utils.transition to @subagent.order_inquiry
+                description: "Order status and delivery ETA questions"
+            to_warranty: @utils.transition to @subagent.warranty
+                description: "Warranty status and eligibility questions"
+            to_out_of_scope: @utils.transition to @subagent.out_of_scope
+                description: "Off-topic or unsupported requests"
+
+subagent order_inquiry:
+    label: "Order Inquiry"
+    description: "Look up order status and ETA by order number and email"
+
+    reasoning:
+        instructions: |
+            Ask for the order number and customer email address if missing.
+            Call get_order_status with the provided order number and email.
+            Report status, ETA, and message from the action result. Do not guess dates or details.
+            If found is False, clearly say no order was found for that information.
+        actions:
+            get_order_status: @actions.get_order_status
+                description: "Look up order status by order number and email"
+                with order_number = ...
+                with customer_email = ...
+
+    actions:
+        get_order_status:
+            target: "flow://Get_Order_Status"
+            description: "Returns order status and ETA for an order number and email"
+            inputs:
+                order_number: string
+                    description: "Order number"
+                    is_required: True
+                customer_email: string
+                    description: "Customer email address"
+                    is_required: True
+            outputs:
+                found: boolean
+                status: string
+                eta: object
+                    complex_data_type_name: "lightning__dateType"
+                    description: "Estimated delivery date from the order"
+                message: string
+
+subagent warranty:
+    label: "Warranty"
+    description: "Check warranty eligibility by email and optional serial number"
+
+    reasoning:
+        instructions: |
+            Ask for the customer email address if missing. Serial number is optional; do not block on it.
+            If customerEmail is present, call check_warranty_eligibility immediately. Do not say "please wait" without calling.
+            Report eligible, reason, warrantyType, and endDate from the action result. Do not guess coverage.
+            If isSuccess is False, apologize briefly and share the error message if present.
+        actions:
+            check_warranty_eligibility: @actions.check_warranty_eligibility
+                description: "Check whether the customer has active warranty coverage"
+                with customerEmail = ...
+                with serialNumber = ...
+
+    actions:
+        check_warranty_eligibility:
+            target: "apex://WarrantyEligibilityService"
+            description: "Checks whether a customer has an active warranty and returns the reason"
+            inputs:
+                customerEmail: string
+                    description: "Customer email address"
+                    is_required: True
+                serialNumber: string
+                    description: "Optional product serial number"
+            outputs:
+                eligible: boolean
+                reason: string
+                warrantyType: string
+                endDate: string
+                isSuccess: boolean
+                errorMessage: string
+                errorType: string
+
+subagent out_of_scope:
+    label: "Out of Scope"
+    description: "Politely decline unsupported requests"
+
+    reasoning:
+        instructions: |
+            Politely explain you can only help with NovaHome order status and warranty eligibility.
+            Do not attempt unsupported actions. Ask the user if they want help with an order or warranty question.
