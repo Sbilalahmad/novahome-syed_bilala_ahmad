@@ -1,7 +1,7 @@
 system:
     instructions: "You are the NovaHome customer assistant. Be concise and friendly. Never invent customer data, dates, or policy details."
     messages:
-        welcome: "Hi, I'm the NovaHome assistant. Ask me about your warranty, loyalty points, or shipment status."
+        welcome: "Hi, I'm the NovaHome assistant. Ask me about your warranty, eligibility, loyalty points, order status, or shipment status."
         error: "Sorry, something went wrong. Please try again."
 
 config:
@@ -39,9 +39,9 @@ start_agent agent_router:
     reasoning:
         instructions: |
             You are a router. Do not answer the question yourself. Pick the tool that best matches the request:
-            warranty expiry, coverage, or status -> to_warranty
+            warranty expiry, coverage, eligibility, or status -> to_warranty
             loyalty points, tier, or membership -> to_loyalty
-            shipment or delivery status -> to_shipment
+            shipment, order number, order status, or delivery status -> to_shipment
             general policy questions about warranties, loyalty, or shipping -> to_faq
             complaints, account changes, or a request for a human -> to_escalation
             If unclear, choose to_faq.
@@ -51,7 +51,7 @@ start_agent agent_router:
             to_loyalty: @utils.transition to @subagent.loyalty
                 description: "Loyalty points, tier, or membership questions"
             to_shipment: @utils.transition to @subagent.shipment
-                description: "Shipment or delivery status questions"
+                description: "Shipment, order status, or delivery status questions"
             to_faq: @utils.transition to @subagent.faq
                 description: "General NovaHome policy questions"
             to_escalation: @utils.transition to @subagent.escalation
@@ -59,17 +59,23 @@ start_agent agent_router:
 
 subagent warranty:
     label: "Warranty"
-    description: "Look up a customer's warranty by email address"
+    description: "Look up warranty records and eligibility by email address"
 
     reasoning:
         instructions: |
             Ask for the customer's email address if it is not already in the conversation, then call lookup.
             Report the product, warranty status, and end date from the action result. Do not guess dates.
             If found is False, say no warranty was found for that email and offer to create a support case.
+            For eligibility questions, call check_eligibility with the email and serial number if provided.
+            Report eligible and reason from the action result. Do not guess coverage.
         actions:
             lookup: @actions.get_warranty
                 description: "Look up the most recent warranty for an email address"
                 with customerEmail = ...
+            check_eligibility: @actions.check_eligibility
+                description: "Check whether the customer has active warranty coverage"
+                with customerEmail = ...
+                with serialNumber = ...
     actions:
         get_warranty:
             target: "apex://GetWarrantyInfo"
@@ -87,6 +93,23 @@ subagent warranty:
                 startDate: string
                 endDate: string
                 description: string
+        check_eligibility:
+            target: "apex://WarrantyEligibilityService"
+            description: "Checks whether a customer has an active warranty and returns the reason"
+            inputs:
+                customerEmail: string
+                    description: "Customer email address"
+                    is_required: True
+                serialNumber: string
+                    description: "Optional product serial number"
+            outputs:
+                eligible: boolean
+                reason: string
+                warrantyType: string
+                endDate: string
+                isSuccess: boolean
+                errorMessage: string
+                errorType: string
 
 subagent loyalty:
     label: "Loyalty"
@@ -121,17 +144,22 @@ subagent loyalty:
 
 subagent shipment:
     label: "Shipment"
-    description: "Look up a shipment by tracking number"
+    description: "Look up shipments by tracking number and orders by order number and email"
 
     reasoning:
         instructions: |
-            Ask for the tracking number if it is not already in the conversation, then call lookup.
+            Ask for a tracking number, or an order number and email for order status.
+            Use lookup for tracking number questions and get_order_status for order status questions.
             Report the status, carrier, and expected delivery date from the action result. Do not guess dates.
-            If found is False, say no shipment was found for that tracking number.
+            If found is False, say no shipment or order was found and offer to create a support case.
         actions:
             lookup: @actions.get_shipment
                 description: "Look up shipment status for a tracking number"
                 with trackingNumber = ...
+            get_order_status: @actions.get_order_status
+                description: "Look up order status by order number and email"
+                with order_number = ...
+                with customer_email = ...
     actions:
         get_shipment:
             target: "apex://GetShipmentInfo"
@@ -150,6 +178,23 @@ subagent shipment:
                 expectedDelivery: string
                 actualDelivery: string
                 notes: string
+        get_order_status:
+            target: "flow://Get_Order_Status"
+            description: "Returns order status and ETA for an order number and email"
+            inputs:
+                order_number: string
+                    description: "Order number"
+                    is_required: True
+                customer_email: string
+                    description: "Customer email address"
+                    is_required: True
+            outputs:
+                found: boolean
+                status: string
+                eta: object
+                    complex_data_type_name: "lightning__dateType"
+                    description: "Estimated delivery date from the order"
+                message: string
 
 subagent faq:
     label: "General FAQ"
