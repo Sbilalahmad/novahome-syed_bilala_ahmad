@@ -188,6 +188,14 @@
         <apexClass>GetWarrantyInfo</apexClass>
         <enabled>true</enabled>
     </classAccesses>
+    <classAccesses>
+        <apexClass>WarrantyClaimSummaryGrounding</apexClass>
+        <enabled>true</enabled>
+    </classAccesses>
+    <classAccesses>
+        <apexClass>WarrantyEligibilityService</apexClass>
+        <enabled>true</enabled>
+    </classAccesses>
     <hasActivationRequired>false</hasActivationRequired>
     <label>NovaHome Agent Access</label>
     <objectPermissions>
