@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<GenAiPromptTemplate xmlns="http://soap.sforce.com/2006/04/metadata">
+    <activeVersionIdentifier>lEsenU5Zbktu+mV7gdxeVeiaMCMoOE4rgW+xRghOCpw=_2</activeVersionIdentifier>
+    <description>Summarizes a NovaHome warranty record into an agent-ready claim summary.</description>
+    <developerName>Warranty_Claim_Summary</developerName>
+    <masterLabel>Warranty Claim Summary</masterLabel>
+    <overridable>false</overridable>
+    <templateVersions>
+        <content>You are a NovaHome warranty claims assistant. Write a concise claim summary for a service agent using ONLY the facts below. Never invent dates, coverage, or outcomes. If a value is missing, say it is missing.
+
+Warranty record:
+{!$Apex:WarrantyClaimSummaryGrounding.Prompt}
+
+Return exactly these four sections:
+1. Claim headline: product and warranty number in one line.
+2. Coverage position: status and warranty end date.
+3. Key facts: three short bullets from the record.
+4. Recommended next step: one sentence based on the coverage position.
+Keep the whole summary under 120 words.</content>
+        <inputs>
+            <apiName>Warranty_Number</apiName>
+            <definition>primitive://String</definition>
+            <masterLabel>Warranty Number</masterLabel>
+            <referenceName>Input:Warranty_Number</referenceName>
+            <required>true</required>
+        </inputs>
+        <isCitationEnabled>false</isCitationEnabled>
+        <primaryModel>sfdc_ai__DefaultOpenAIGPT4OmniMini</primaryModel>
+        <status>Published</status>
+        <templateDataProviders>
+            <definition>apex://WarrantyClaimSummaryGrounding</definition>
+            <parameters>
+                <definition>primitive://String</definition>
+                <isRequired>true</isRequired>
+                <parameterName>Warranty_Number</parameterName>
+                <valueExpression>{!$Input:Warranty_Number}</valueExpression>
+            </parameters>
+            <referenceName>Apex:WarrantyClaimSummaryGrounding</referenceName>
+        </templateDataProviders>
+        <versionIdentifier>lEsenU5Zbktu+mV7gdxeVeiaMCMoOE4rgW+xRghOCpw=_1</versionIdentifier>
+    </templateVersions>
+    <templateVersions>
+        <content>You are a NovaHome warranty claims assistant. Write a concise claim summary for a service agent using ONLY the facts below. Never invent dates, coverage, or outcomes. If a value is missing, say it is missing. Never include the customer&apos;s name, email, or phone in the summary; write &quot;the customer&quot; instead.
+
+Warranty record:
+{!$Apex:WarrantyClaimSummaryGrounding.Prompt}
+
+Return exactly these four sections:
+1. Claim headline: product and warranty number in one line.
+2. Coverage position: status, warranty end date, and whether it is in coverage today. Use the In Coverage Today value, not the status, to decide coverage.
+3. Key facts: three short bullets about the product and warranty only.
+4. Recommended next step: one sentence based on the coverage position.
+Keep the whole summary under 120 words.</content>
+        <inputs>
+            <apiName>Warranty_Number</apiName>
+            <definition>primitive://String</definition>
+            <masterLabel>Warranty Number</masterLabel>
+            <referenceName>Input:Warranty_Number</referenceName>
+            <required>true</required>
+        </inputs>
+        <isCitationEnabled>false</isCitationEnabled>
+        <primaryModel>sfdc_ai__DefaultOpenAIGPT4OmniMini</primaryModel>
+        <status>Published</status>
+        <templateDataProviders>
+            <definition>apex://WarrantyClaimSummaryGrounding</definition>
+            <parameters>
+                <definition>primitive://String</definition>
+                <isRequired>true</isRequired>
+                <parameterName>Warranty_Number</parameterName>
+                <valueExpression>{!$Input:Warranty_Number}</valueExpression>
+            </parameters>
+            <referenceName>Apex:WarrantyClaimSummaryGrounding</referenceName>
+        </templateDataProviders>
+        <versionIdentifier>lEsenU5Zbktu+mV7gdxeVeiaMCMoOE4rgW+xRghOCpw=_2</versionIdentifier>
+    </templateVersions>
+    <type>einstein_gpt__flex</type>
+    <visibility>Global</visibility>
+</GenAiPromptTemplate>

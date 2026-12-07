@@ -6,10 +6,15 @@ system:
 
 config:
     developer_name: "NovaHome_Service_Agent_v1"
-    default_agent_user: "novahome.agent@00dg700000qidyeaf.ext"
     agent_label: "NovaHome Service Agent v1"
     description: "Handles NovaHome order inquiry and warranty eligibility questions."
     agent_type: "AgentforceServiceAgent"
+
+access:
+    default_agent_user: "novahome_service_agent_v1@00dg700000qidyg1004828181.ext"
+
+model_config:
+    model: "model://sfdc_ai__DefaultGPT56Luna"
 
 variables:
     EndUserId: linked string
@@ -24,8 +29,14 @@ variables:
     EndUserLanguage: linked string
         source: @MessagingSession.EndUserLanguage
         description: "End user language"
-    VerifiedCustomerId: mutable string = ""
+    VerifiedCustomerId: mutable string
         description: "Verified customer ID"
+    customer_email: mutable string
+        description: "Customer email for order/warranty lookup"
+    order_number: mutable string
+        description: "Order number for lookup"
+    serial_number: mutable string
+        description: "Optional serial number for warranty lookup"
 
 language:
     default_locale: "en_US"
@@ -33,47 +44,50 @@ language:
     all_additional_locales: False
 
 start_agent agent_router:
-    label: "Agent Router"
-    description: "Routes users to order inquiry or warranty support"
+    label: "NovaHome Router"
+    description: "Routes order, warranty, and out-of-scope requests"
 
     reasoning:
         instructions: |
             You are a router. Do not answer the question yourself. Pick the best tool:
-            order number, order status, delivery ETA, where is my order -> to_order_inquiry
-            warranty, warranty eligibility, coverage, serial number, warranty status -> to_warranty
-            anything else, off-topic, or unrelated requests -> to_out_of_scope
-            If unclear, choose to_out_of_scope.
+            - order number, order status, delivery ETA, where is my order -> to_order_inquiry
+            - warranty, warranty eligibility, coverage, serial number, warranty end date, warranty claim summary, warranty number (WRR-0001) -> to_warranty
+            - anything else -> to_out_of_scope
+            Never invent order or warranty details.
+
         actions:
             to_order_inquiry: @utils.transition to @subagent.order_inquiry
-                description: "Order status and delivery ETA questions"
+                description: "Route to order status help"
             to_warranty: @utils.transition to @subagent.warranty
-                description: "Warranty status and eligibility questions"
+                description: "Route to warranty eligibility or warranty claim summary help"
             to_out_of_scope: @utils.transition to @subagent.out_of_scope
-                description: "Off-topic or unsupported requests"
+                description: "Route unsupported requests"
 
 subagent order_inquiry:
     label: "Order Inquiry"
-    description: "Look up order status and ETA by order number and email"
+    description: "Look up NovaHome order status"
 
     reasoning:
-        instructions: |
-            Ask for the order number and customer email address if missing.
-            Call get_order_status with the provided order number and email.
-            Report status, ETA, and message from the action result. Do not guess dates or details.
-            If found is False, clearly say no order was found for that information.
+        instructions: ->
+            | Ask for the order number and customer email address if either is missing.
+            if @variables.order_number and @variables.customer_email:
+                | Call get_order_status now. Report found/status/eta/message from the result. Do not guess.
+            else:
+                | Do not call the action until both values are provided.
+
         actions:
             get_order_status: @actions.get_order_status
-                description: "Look up order status by order number and email"
+                description: "Look up order status by order number and customer email"
                 with order_number = ...
                 with customer_email = ...
 
     actions:
         get_order_status:
             target: "flow://Get_Order_Status"
-            description: "Returns order status and ETA for an order number and email"
+            description: "Retrieves NovaHome order status and ETA"
             inputs:
                 order_number: string
-                    description: "Order number"
+                    description: "Order number to look up"
                     is_required: True
                 customer_email: string
                     description: "Customer email address"
@@ -83,24 +97,30 @@ subagent order_inquiry:
                 status: string
                 eta: object
                     complex_data_type_name: "lightning__dateType"
-                    description: "Estimated delivery date from the order"
                 message: string
 
 subagent warranty:
     label: "Warranty"
-    description: "Check warranty eligibility by email and optional serial number"
+    description: "Check NovaHome warranty eligibility or summarize a warranty claim"
 
     reasoning:
-        instructions: |
-            Ask for the customer email address if missing. Serial number is optional; do not block on it.
-            If customerEmail is present, call check_warranty_eligibility immediately. Do not say "please wait" without calling.
-            Report eligible, reason, warrantyType, and endDate from the action result. Do not guess coverage.
-            If isSuccess is False, apologize briefly and share the error message if present.
+        instructions: ->
+            | Decide which request this is.
+              Claim summary request: needs only a warranty number such as WRR-0001. If it is missing, ask for it. If it is provided, call summarize_warranty_claim in this same turn and reply with the returned summary without adding facts. Do not ask for an email.
+              Eligibility request: follow the rules below.
+              If no customer email was provided: ask only for the customer email (serial number optional). Do not call the action.
+              If customer email is provided (serial number optional): call check_warranty_eligibility right now in this same turn before replying. Do not send an interim message ("one moment"/"please wait"/"I will check"). Wait for the tool result, then answer.
+              After tool result: report eligible, warrantyType, endDate, and reason from the result. Never guess coverage.
+              If isSuccess is False: apologize briefly and include errorMessage when present.
+
         actions:
             check_warranty_eligibility: @actions.check_warranty_eligibility
-                description: "Check whether the customer has active warranty coverage"
+                description: "Check warranty eligibility now when customer email is known. Returns eligible, reason, warrantyType, endDate, isSuccess, errorMessage."
                 with customerEmail = ...
                 with serialNumber = ...
+            summarize_warranty_claim: @actions.summarize_warranty_claim
+                description: "Summarize a warranty claim when the warranty number is known"
+                with "Input:Warranty_Number" = ...
 
     actions:
         check_warranty_eligibility:
@@ -120,6 +140,18 @@ subagent warranty:
                 isSuccess: boolean
                 errorMessage: string
                 errorType: string
+        summarize_warranty_claim:
+            target: "generatePromptResponse://Warranty_Claim_Summary"
+            description: "Generates a grounded claim summary for one warranty record"
+            inputs:
+                "Input:Warranty_Number": string
+                    description: "Warranty number, for example WRR-0001"
+                    is_required: True
+            outputs:
+                promptResponse: string
+                    description: "Generated warranty claim summary"
+                    is_used_by_planner: True
+                    is_displayable: True
 
 subagent out_of_scope:
     label: "Out of Scope"
