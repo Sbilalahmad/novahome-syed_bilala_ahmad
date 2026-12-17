@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Report xmlns="http://soap.sforce.com/2006/04/metadata">
+    <columns>
+        <field>ssot__SalesOrder__dlm.ssot__OrderNumber__c</field>
+    </columns>
+    <columns>
+        <field>ssot__SalesOrder__dlm.ssot__OrderStartDate__c</field>
+    </columns>
+    <columns>
+        <aggregateTypes>Sum</aggregateTypes>
+        <field>ssot__SalesOrder__dlm.ssot__GrandTotalAmount__c</field>
+    </columns>
+    <description>D17: lifetime order spend per customer (Individual with Sales Order). Same numbers as Customer_Lifetime_Spend__cio.</description>
+    <format>Summary</format>
+    <groupingsDown>
+        <dateGranularity>Day</dateGranularity>
+        <field>ssot__Individual__dlm.ssot__LastName__c</field>
+        <sortOrder>Asc</sortOrder>
+    </groupingsDown>
+    <groupingsDown>
+        <dateGranularity>Day</dateGranularity>
+        <field>ssot__Individual__dlm.ssot__FirstName__c</field>
+        <sortOrder>Asc</sortOrder>
+    </groupingsDown>
+    <isSmartTotalDisabled>false</isSmartTotalDisabled>
+    <name>NovaHome Lifetime Spend</name>
+    <params>
+        <name>co</name>
+        <value>1</value>
+    </params>
+    <reportType>CustomEntityCustomEntity$ssot__Individual__dlm$ssot__SalesOrder__dlm</reportType>
+    <showDetails>false</showDetails>
+    <showGrandTotal>true</showGrandTotal>
+    <showSubTotals>true</showSubTotals>
+    <sortColumn>ssot__SalesOrder__dlm.ssot__GrandTotalAmount__c</sortColumn>
+    <sortOrder>Desc</sortOrder>
+    <timeFrameFilter>
+        <dateColumn>ssot__Individual__dlm.ssot__AdvancementGraduationDate__c</dateColumn>
+        <interval>INTERVAL_CUSTOM</interval>
+    </timeFrameFilter>
+</Report>
