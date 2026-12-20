@@ -1,0 +1,116 @@
+{
+  "info": {
+    "name": "NovaHome Ingestion - Web Visitors",
+    "description": "Sends the 20 web visitor profiles (10 of them seeded duplicates) in one call.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "event": [
+    {
+      "listen": "prerequest",
+      "script": {
+        "type": "text/javascript",
+        "exec": [
+          "// Gets a Salesforce token (client credentials), exchanges it for a Data Cloud token,",
+          "// and caches both for the rest of the run.",
+          "const exp = Number(pm.collectionVariables.get('dc_expiry') || 0);",
+          "if (!pm.collectionVariables.get('dc_token') || Date.now() > exp) {",
+          "  const domain = pm.environment.get('sf_domain');",
+          "  const form = (pairs) => ({ mode: 'urlencoded', urlencoded: pairs.map(([key, value]) => ({ key, value })) });",
+          "  pm.sendRequest({",
+          "    url: domain + '/services/oauth2/token', method: 'POST',",
+          "    header: { 'Content-Type': 'application/x-www-form-urlencoded' },",
+          "    body: form([['grant_type', 'client_credentials'],",
+          "                ['client_id', pm.environment.get('client_id')],",
+          "                ['client_secret', pm.environment.get('client_secret')]])",
+          "  }, (err, res) => {",
+          "    if (err) throw err;",
+          "    const sf = res.json();",
+          "    if (!sf.access_token) throw new Error('Salesforce token failed: ' + JSON.stringify(sf));",
+          "    pm.sendRequest({",
+          "      url: domain + '/services/a360/token', method: 'POST',",
+          "      header: { 'Content-Type': 'application/x-www-form-urlencoded' },",
+          "      body: form([['grant_type', 'urn:salesforce:grant-type:external:cdp'],",
+          "                  ['subject_token', sf.access_token],",
+          "                  ['subject_token_type', 'urn:ietf:params:oauth:token-type:access_token']])",
+          "    }, (err2, res2) => {",
+          "      if (err2) throw err2;",
+          "      const dc = res2.json();",
+          "      if (!dc.access_token) throw new Error('Data Cloud token exchange failed: ' + JSON.stringify(dc));",
+          "      pm.collectionVariables.set('dc_token', dc.access_token);",
+          "      pm.collectionVariables.set('dc_instance', dc.instance_url.replace(/^https?:\\/\\//, ''));",
+          "      pm.collectionVariables.set('dc_expiry', String(Date.now() + ((dc.expires_in || 7200) - 60) * 1000));",
+          "    });",
+          "  });",
+          "}"
+        ]
+      }
+    }
+  ],
+  "variable": [
+    {
+      "key": "dc_token",
+      "value": ""
+    },
+    {
+      "key": "dc_instance",
+      "value": ""
+    },
+    {
+      "key": "dc_expiry",
+      "value": "0"
+    }
+  ],
+  "item": [
+    {
+      "name": "Ingest web_visitor (20)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('accepted (202)', () => pm.response.to.have.status(202));"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{dc_token}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "https://{{dc_instance}}/api/v1/ingest/sources/{{connector_api_name}}/web_visitor",
+          "protocol": "https",
+          "host": [
+            "{{dc_instance}}"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "ingest",
+            "sources",
+            "{{connector_api_name}}",
+            "web_visitor"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"data\": [\n    {\n      \"visitor_id\": \"WV-0001\",\n      \"first_name\": \"Alicia\",\n      \"last_name\": \"Chopra\",\n      \"email\": \"ALICE@Example.com\",\n      \"loyalty_id\": \"LYL-5001\",\n      \"loyalty_id_type\": \"LoyaltyId\",\n      \"party_identification_id\": \"PI-WV-0001\",\n      \"source_system\": \"NovaHome Web\",\n      \"last_modified\": \"2026-12-21T10:00:00.000Z\"\n    },\n    {\n      \"visitor_id\": \"WV-0002\",\n      \"first_name\": \"Bobby\",\n      \"last_name\": \"Das\",\n      \"email\": \"Bob@example.com\",\n      \"loyalty_id\": \"LYL-5002\",\n      \"loyalty_id_type\": \"LoyaltyId\",\n      \"party_identification_id\": \"PI-WV-0002\",\n      \"source_system\": \"NovaHome Web\",\n      \"last_modified\": \"2026-12-21T10:00:00.000Z\"\n    },\n    {\n      \"visitor_id\": \"WV-0003\",\n      \"first_name\": \"Carly\",\n      \"last_name\": \"Kappor\",\n      \"email\": \"carly@EXAMPLE.com\",\n      \"loyalty_id\": \"LYL-5003\",\n      \"loyalty_id_type\": \"LoyaltyId\",\n      \"party_identification_id\": \"PI-WV-0003\",\n      \"source_system\": \"NovaHome Web\",\n      \"last_modified\": \"2026-12-21T10:00:00.000Z\"\n    },\n    {\n      \"visitor_id\": \"WV-0004\",\n      \"first_name\": \"Dave\",\n      \"last_name\": \"Gupta\",\n      \"email\": \"Dave@Example.COM\",\n      \"loyalty_id\": \"LYL-5004\",\n      \"loyalty_id_type\": \"LoyaltyId\",\n      \"party_identification_id\": \"PI-WV-0004\",\n      \"source_system\": \"NovaHome Web\",\n      \"last_modified\": \"2026-12-21T10:00:00.000Z\"\n    },\n    {\n      \"visitor_id\": \"WV-0005\",\n      \"first_name\": \"Amber\",\n      \"last_name\": \"Iyer\",\n      \"email\": \"amber.iyer@example.net\",\n      \"loyalty_id\": \"LYL-5005\",\n      \"loyalty_id_type\": \"LoyaltyId\",\n      \"party_identification_id\": \"PI-WV-0005\",\n      \"source_system\": \"NovaHome Web\",\n      \"last_modified\": \"2026-12-21T10:00:00.000Z\",\n      \"phone\": \"+1-415-555-0001\"\n    },\n    {\n      \"visitor_id\": \"WV-0006\",\n      \"first_name\": \"Bradley\",\n      \"last_name\": \"Khan\",\n      \"email\": \"brad.k@example.net\",\n      \"loyalty_id\": \"LYL-5006\",\n      \"loyalty_id_type\": \"LoyaltyId\",\n      \"party_identification_id\": \"PI-WV-0006\",\n      \"source_system\": \"NovaHome Web\",\n      \"last_modified\": \"2026-12-21T10:00:00.000Z\",\n      \"phone\": \"+14155550003\"\n    },\n    {\n      \"visitor_id\": \"WV-0007\",\n      \"first_name\": \"Derek\",\n      \"last_name\": \"Das\",\n      \"email\": \"derek.das@example.net\",\n      \"loyalty_id\": \"LYL-5007\",\n      \"loyalty_id_type\": \"LoyaltyId\",\n      \"party_identification_id\": \"PI-WV-0007\",\n      \"source_system\": \"NovaHome Web\",\n      \"last_modified\": \"2026-12-21T10:00:00.000Z\",\n      \"phone\": \"+1 (415) 555-0007\"\n    },\n    {\n      \"visitor_id\": \"WV-0008\",\n      \"first_name\": \"Nina\",\n      \"last_name\": \"Rao\",\n      \"email\": \"nina.work@example.org\",\n      \"loyalty_id\": \"LYL-5011\",\n      \"loyalty_id_type\": \"LoyaltyId\",\n      \"party_identification_id\": \"PI-WV-0008\",\n      \"source_system\": \"NovaHome Web\",\n      \"last_modified\": \"2026-12-21T10:00:00.000Z\",\n      \"phone\": \"+1 628 777 0108\"\n    },\n    {\n      \"visitor_id\": \"WV-0009\",\n      \"first_name\": \"Omar\",\n      \"last_name\": \"Sheikh\",\n      \"email\": \"omar.s@example.org\",\n      \"loyalty_id\": \"LYL-5012\",\n      \"loyalty_id_type\": \"LoyaltyId\",\n      \"party_identification_id\": \"PI-WV-0009\",\n      \"source_system\": \"NovaHome Web\",\n      \"last_modified\": \"2026-12-21T10:00:00.000Z\",\n      \"phone\": \"+1 628 777 0109\"\n    },\n    {\n      \"visitor_id\": \"WV-0010\",\n      \"first_name\": \"Priya\",\n      \"last_name\": \"Nair\",\n      \"email\": \"priya.n@example.org\",\n      \"loyalty_id\": \"LYL-5013\",\n      \"loyalty_id_type\": \"LoyaltyId\",\n      \"party_identification_id\": \"PI-WV-0010\",\n      \"source_system\": \"NovaHome Web\",\n      \"last_modified\": \"2026-12-21T10:00:00.000Z\",\n      \"phone\": \"+1 628 777 0110\"\n    },\n    {\n      \"visitor_id\": \"WV-0011\",\n      \"first_name\": \"Nina\",\n      \"last_name\": \"Rao\",\n      \"email\": \"nina.rao@example.org\",\n      \"loyalty_id\": \"LYL-5011\",\n      \"loyalty_id_type\": \"LoyaltyId\",\n      \"party_identification_id\": \"PI-WV-0011\",\n      \"source_system\": \"NovaHome Web\",\n      \"last_modified\": \"2026-12-21T10:00:00.000Z\",\n      \"phone\": \"+1 628 777 0111\"\n    },\n    {\n      \"visitor_id\": \"WV-0012\",\n      \"first_name\": \"Omar\",\n      \"last_name\": \"Sheikh\",\n      \"email\": \"omar.sheikh@example.org\",\n      \"loyalty_id\": \"LYL-5012\",\n      \"loyalty_id_type\": \"LoyaltyId\",\n      \"party_identification_id\": \"PI-WV-0012\",\n      \"source_system\": \"NovaHome Web\",\n      \"last_modified\": \"2026-12-21T10:00:00.000Z\",\n      \"phone\": \"+1 628 777 0112\"\n    },\n    {\n      \"visitor_id\": \"WV-0013\",\n      \"first_name\": \"Priya\",\n      \"last_name\": \"Nair\",\n      \"email\": \"priya.nair@example.org\",\n      \"loyalty_id\": \"LYL-5013\",\n      \"loyalty_id_type\": \"LoyaltyId\",\n      \"party_identification_id\": \"PI-WV-0013\",\n      \"source_system\": \"NovaHome Web\",\n      \"last_modified\": \"2026-12-21T10:00:00.000Z\",\n      \"phone\": \"+1 628 777 0113\"\n    },\n    {\n      \"visitor_id\": \"WV-0014\",\n      \"first_name\": \"Rohan\",\n      \"last_name\": \"Mehta\",\n      \"email\": \"rohan.mehta@example.org\",\n      \"loyalty_id\": \"LYL-5014\",\n      \"loyalty_id_type\": \"LoyaltyId\",\n      \"party_identification_id\": \"PI-WV-0014\",\n      \"source_system\": \"NovaHome Web\",\n      \"last_modified\": \"2026-12-21T10:00:00.000Z\",\n      \"phone\": \"+1 628 777 0114\"\n    },\n    {\n      \"visitor_id\": \"WV-0015\",\n      \"first_name\": \"Sana\",\n      \"last_name\": \"Ali\",\n      \"email\": \"sana.ali@example.org\",\n      \"loyalty_id\": \"LYL-5015\",\n      \"loyalty_id_type\": \"LoyaltyId\",\n      \"party_identification_id\": \"PI-WV-0015\",\n      \"source_system\": \"NovaHome Web\",\n      \"last_modified\": \"2026-12-21T10:00:00.000Z\",\n      \"phone\": \"+1 628 777 0115\"\n    },\n    {\n      \"visitor_id\": \"WV-0016\",\n      \"first_name\": \"Tariq\",\n      \"last_name\": \"Hussain\",\n      \"email\": \"tariq.hussain@example.org\",\n      \"loyalty_id\": \"LYL-5016\",\n      \"loyalty_id_type\": \"LoyaltyId\",\n      \"party_identification_id\": \"PI-WV-0016\",\n      \"source_system\": \"NovaHome Web\",\n      \"last_modified\": \"2026-12-21T10:00:00.000Z\",\n      \"phone\": \"+1 628 777 0116\"\n    },\n    {\n      \"visitor_id\": \"WV-0017\",\n      \"first_name\": \"Uma\",\n      \"last_name\": \"Joshi\",\n      \"email\": \"uma.joshi@example.org\",\n      \"loyalty_id\": \"LYL-5017\",\n      \"loyalty_id_type\": \"LoyaltyId\",\n      \"party_identification_id\": \"PI-WV-0017\",\n      \"source_system\": \"NovaHome Web\",\n      \"last_modified\": \"2026-12-21T10:00:00.000Z\",\n      \"phone\": \"+1 628 777 0117\"\n    },\n    {\n      \"visitor_id\": \"WV-0018\",\n      \"first_name\": \"Vikram\",\n      \"last_name\": \"Singh\",\n      \"email\": \"vikram.singh@example.org\",\n      \"loyalty_id\": \"LYL-5018\",\n      \"loyalty_id_type\": \"LoyaltyId\",\n      \"party_identification_id\": \"PI-WV-0018\",\n      \"source_system\": \"NovaHome Web\",\n      \"last_modified\": \"2026-12-21T10:00:00.000Z\",\n      \"phone\": \"+1 628 777 0118\"\n    },\n    {\n      \"visitor_id\": \"WV-0019\",\n      \"first_name\": \"Wafa\",\n      \"last_name\": \"Qureshi\",\n      \"email\": \"wafa.qureshi@example.org\",\n      \"loyalty_id\": \"LYL-5019\",\n      \"loyalty_id_type\": \"LoyaltyId\",\n      \"party_identification_id\": \"PI-WV-0019\",\n      \"source_system\": \"NovaHome Web\",\n      \"last_modified\": \"2026-12-21T10:00:00.000Z\",\n      \"phone\": \"+1 628 777 0119\"\n    },\n    {\n      \"visitor_id\": \"WV-0020\",\n      \"first_name\": \"Yusuf\",\n      \"last_name\": \"Malik\",\n      \"email\": \"yusuf.malik@example.org\",\n      \"loyalty_id\": \"LYL-5020\",\n      \"loyalty_id_type\": \"LoyaltyId\",\n      \"party_identification_id\": \"PI-WV-0020\",\n      \"source_system\": \"NovaHome Web\",\n      \"last_modified\": \"2026-12-21T10:00:00.000Z\",\n      \"phone\": \"+1 628 777 0120\"\n    }\n  ]\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    }
+  ]
+}
