@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<GenAiPromptTemplate xmlns="http://soap.sforce.com/2006/04/metadata">
+    <developerName>Case_Issue_Lookup</developerName>
+    <masterLabel>Case Issue Lookup</masterLabel>
+    <overridable>false</overridable>
+    <templateVersions>
+        <content>You are a NovaHome support assistant. Use only the past cases below to answer the question.
+​Question: {{Input.Question}}
+​Past cases:
+{{EinsteinSearch.NovaHome_Case_Retriever_1Cx_Dyg34f97c3b.results}}
+​Answer in two sentences and mention the error code if one appears.
+​⁠</content>
+        <fileDroppingStrategy>{&quot;dropFilesBy&quot;:&quot;LAST_MODIFIED_DATE&quot;,&quot;dropFileStartingWith&quot;:&quot;OLDEST&quot;}</fileDroppingStrategy>
+        <inputs>
+            <apiName>Question</apiName>
+            <definition>primitive://String</definition>
+            <masterLabel>Question</masterLabel>
+            <referenceName>Input.Question</referenceName>
+            <required>true</required>
+        </inputs>
+        <isCitationEnabled>false</isCitationEnabled>
+        <primaryModel>sfdc_ai__DefaultGPT56Luna</primaryModel>
+        <status>Draft</status>
+        <templateDataProviders>
+            <definition>invocable://getEinsteinRetrieverResults/NovaHome_Case_Retriever_1Cx_Dyg34f97c3b</definition>
+            <label>NovaHome Case Retriever</label>
+            <parameters>
+                <definition>primitive://String</definition>
+                <isRequired>true</isRequired>
+                <parameterName>searchText</parameterName>
+                <valueExpression>{{Input.Question}}</valueExpression>
+            </parameters>
+            <referenceName>EinsteinSearch.NovaHome_Case_Retriever_1Cx_Dyg34f97c3b</referenceName>
+        </templateDataProviders>
+        <templateFormat>Jinja</templateFormat>
+        <versionIdentifier>lEsenU5Zbktu+mV7gdxeVeiaMCMoOE4rgW+xRghOCpw=_1</versionIdentifier>
+    </templateVersions>
+    <type>einstein_gpt__flex</type>
+    <visibility>Global</visibility>
+</GenAiPromptTemplate>
