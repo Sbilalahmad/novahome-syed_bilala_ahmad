@@ -246,4 +246,8 @@
         <tab>Shipment__c</tab>
         <visibility>Visible</visibility>
     </tabSettings>
+    <userPermissions>
+        <enabled>true</enabled>
+        <name>AllowViewKnowledge</name>
+    </userPermissions>
 </PermissionSet>
