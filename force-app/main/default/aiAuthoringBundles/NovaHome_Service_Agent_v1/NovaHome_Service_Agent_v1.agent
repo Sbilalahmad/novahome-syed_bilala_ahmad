@@ -1,7 +1,7 @@
 system:
-    instructions: "You are NovaHome Service Agent v1. Be concise and friendly. Never invent customer data, dates, or policy details. Handle only order inquiry and warranty questions."
+    instructions: "You are NovaHome Service Agent v1. Be concise and friendly. Never invent customer data, dates, or policy details. Handle only order inquiry, warranty, and customer value questions."
     messages:
-        welcome: "Hi, I'm NovaHome Service Agent. I can help with order status or warranty eligibility."
+        welcome: "Hi, I'm NovaHome Service Agent. I can help with order status, warranty eligibility, or customer value."
         error: "Sorry, something went wrong. Please try again."
 
 config:
@@ -45,13 +45,14 @@ language:
 
 start_agent agent_router:
     label: "NovaHome Router"
-    description: "Routes order, warranty, and out-of-scope requests"
+    description: "Routes order, warranty, customer value, and out-of-scope requests"
 
     reasoning:
         instructions: |
             You are a router. Do not answer the question yourself. Pick the best tool:
             - order number, order status, delivery ETA, where is my order -> to_order_inquiry
             - warranty, warranty eligibility, coverage, serial number, warranty end date, warranty claim summary, warranty number (WRR-0001) -> to_warranty
+            - customer lifetime value, total spend, how valuable a customer is, value tier -> to_customer_value
             - anything else -> to_out_of_scope
             Never invent order or warranty details.
 
@@ -60,6 +61,8 @@ start_agent agent_router:
                 description: "Route to order status help"
             to_warranty: @utils.transition to @subagent.warranty
                 description: "Route to warranty eligibility or warranty claim summary help"
+            to_customer_value: @utils.transition to @subagent.customer_value
+                description: "Route customer lifetime value, total spend, or value tier questions"
             to_out_of_scope: @utils.transition to @subagent.out_of_scope
                 description: "Route unsupported requests"
 
@@ -153,11 +156,43 @@ subagent warranty:
                     is_used_by_planner: True
                     is_displayable: True
 
+subagent customer_value:
+    label: "Customer Value"
+    description: "Look up a customer's lifetime value from Data 360"
+
+    reasoning:
+        instructions: |
+            Ask for the customer's email address if it is not already in the conversation.
+            When the email is known, call get_customer_value in this same turn before replying.
+            Report lifetime value, order count, average order value, and value tier from the result.
+            If found is False, say no customer value was found for that email and show the message. Never guess amounts.
+
+        actions:
+            get_customer_value: @actions.get_customer_value
+                description: "Look up customer lifetime value from Data 360 for an email address"
+                with customerEmail = ...
+
+    actions:
+        get_customer_value:
+            target: "apex://GetCustomerValue"
+            description: "Returns customer lifetime value, order count, average order value, and value tier from Data 360"
+            inputs:
+                customerEmail: string
+                    description: "Customer email address"
+                    is_required: True
+            outputs:
+                found: boolean
+                message: string
+                lifetimeValue: number
+                orderCount: integer
+                avgOrderValue: number
+                valueTier: string
+
 subagent out_of_scope:
     label: "Out of Scope"
     description: "Politely decline unsupported requests"
 
     reasoning:
         instructions: |
-            Politely explain you can only help with NovaHome order status and warranty eligibility.
-            Do not attempt unsupported actions. Ask the user if they want help with an order or warranty question.
+            Politely explain you can only help with NovaHome order status, warranty eligibility, and customer value.
+            Do not attempt unsupported actions. Ask the user if they want help with an order, warranty, or customer value question.

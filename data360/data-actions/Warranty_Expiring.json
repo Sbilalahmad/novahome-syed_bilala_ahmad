@@ -1,0 +1,26 @@
+{
+  "actionConditions": [],
+  "dataActionEnrichmentProperties": [],
+  "dataActionName": "Warranty Expiring",
+  "dataActionProjectedFields": [],
+  "dataActionSources": [
+    {
+      "objectDevName": "Warranty__dlm",
+      "objectId": "0gjg7000004tAajAAE",
+      "objectType": "StreamingEngagementObject",
+      "subscriptionModes": [
+        "CREATE",
+        "UPDATE"
+      ]
+    }
+  ],
+  "dataActionStatus": "ACTIVE",
+  "dataActionTargets": [
+    "NovaHome_Platform_Events"
+  ],
+  "dataSpaceDevName": "default",
+  "developerName": "Warranty_Expiring",
+  "isRealTimeAction": false,
+  "masterLabel": "Warranty Expiring",
+  "shouldTriggerEventOnlyFirstTime": false
+}

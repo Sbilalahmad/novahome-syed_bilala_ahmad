@@ -1,0 +1,116 @@
+{
+  "info": {
+    "name": "NovaHome Ingestion - Web Events",
+    "description": "Streams one web event per iteration. Run with -d web_events.json for 30 events.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "event": [
+    {
+      "listen": "prerequest",
+      "script": {
+        "type": "text/javascript",
+        "exec": [
+          "// Gets a Salesforce token (client credentials), exchanges it for a Data Cloud token,",
+          "// and caches both for the rest of the run.",
+          "const exp = Number(pm.collectionVariables.get('dc_expiry') || 0);",
+          "if (!pm.collectionVariables.get('dc_token') || Date.now() > exp) {",
+          "  const domain = pm.environment.get('sf_domain');",
+          "  const form = (pairs) => ({ mode: 'urlencoded', urlencoded: pairs.map(([key, value]) => ({ key, value })) });",
+          "  pm.sendRequest({",
+          "    url: domain + '/services/oauth2/token', method: 'POST',",
+          "    header: { 'Content-Type': 'application/x-www-form-urlencoded' },",
+          "    body: form([['grant_type', 'client_credentials'],",
+          "                ['client_id', pm.environment.get('client_id')],",
+          "                ['client_secret', pm.environment.get('client_secret')]])",
+          "  }, (err, res) => {",
+          "    if (err) throw err;",
+          "    const sf = res.json();",
+          "    if (!sf.access_token) throw new Error('Salesforce token failed: ' + JSON.stringify(sf));",
+          "    pm.sendRequest({",
+          "      url: domain + '/services/a360/token', method: 'POST',",
+          "      header: { 'Content-Type': 'application/x-www-form-urlencoded' },",
+          "      body: form([['grant_type', 'urn:salesforce:grant-type:external:cdp'],",
+          "                  ['subject_token', sf.access_token],",
+          "                  ['subject_token_type', 'urn:ietf:params:oauth:token-type:access_token']])",
+          "    }, (err2, res2) => {",
+          "      if (err2) throw err2;",
+          "      const dc = res2.json();",
+          "      if (!dc.access_token) throw new Error('Data Cloud token exchange failed: ' + JSON.stringify(dc));",
+          "      pm.collectionVariables.set('dc_token', dc.access_token);",
+          "      pm.collectionVariables.set('dc_instance', dc.instance_url.replace(/^https?:\\/\\//, ''));",
+          "      pm.collectionVariables.set('dc_expiry', String(Date.now() + ((dc.expires_in || 7200) - 60) * 1000));",
+          "    });",
+          "  });",
+          "}"
+        ]
+      }
+    }
+  ],
+  "variable": [
+    {
+      "key": "dc_token",
+      "value": ""
+    },
+    {
+      "key": "dc_instance",
+      "value": ""
+    },
+    {
+      "key": "dc_expiry",
+      "value": "0"
+    }
+  ],
+  "item": [
+    {
+      "name": "Ingest web_event",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('accepted (202)', () => pm.response.to.have.status(202));"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{dc_token}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "https://{{dc_instance}}/api/v1/ingest/sources/{{connector_api_name}}/web_event",
+          "protocol": "https",
+          "host": [
+            "{{dc_instance}}"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "ingest",
+            "sources",
+            "{{connector_api_name}}",
+            "web_event"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"data\": [\n    {\n      \"event_id\": \"{{event_id}}\",\n      \"visitor_id\": \"{{visitor_id}}\",\n      \"email\": \"{{email}}\",\n      \"event_type\": \"{{event_type}}\",\n      \"page_url\": \"{{page_url}}\",\n      \"product_name\": \"{{product_name}}\",\n      \"session_id\": \"{{session_id}}\",\n      \"event_datetime\": \"{{event_datetime}}\"\n    }\n  ]\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    }
+  ]
+}

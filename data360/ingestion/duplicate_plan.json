@@ -1,0 +1,102 @@
+[
+  {
+    "visitor_id": "WV-0001",
+    "kind": "dup-email",
+    "loyalty_id": "LYL-5001"
+  },
+  {
+    "visitor_id": "WV-0002",
+    "kind": "dup-email",
+    "loyalty_id": "LYL-5002"
+  },
+  {
+    "visitor_id": "WV-0003",
+    "kind": "dup-email",
+    "loyalty_id": "LYL-5003"
+  },
+  {
+    "visitor_id": "WV-0004",
+    "kind": "dup-email",
+    "loyalty_id": "LYL-5004"
+  },
+  {
+    "visitor_id": "WV-0005",
+    "kind": "dup-phone",
+    "loyalty_id": "LYL-5005"
+  },
+  {
+    "visitor_id": "WV-0006",
+    "kind": "dup-phone",
+    "loyalty_id": "LYL-5006"
+  },
+  {
+    "visitor_id": "WV-0007",
+    "kind": "dup-phone",
+    "loyalty_id": "LYL-5007"
+  },
+  {
+    "visitor_id": "WV-0008",
+    "kind": "dup-loyalty",
+    "loyalty_id": "LYL-5011"
+  },
+  {
+    "visitor_id": "WV-0009",
+    "kind": "dup-loyalty",
+    "loyalty_id": "LYL-5012"
+  },
+  {
+    "visitor_id": "WV-0010",
+    "kind": "dup-loyalty",
+    "loyalty_id": "LYL-5013"
+  },
+  {
+    "visitor_id": "WV-0011",
+    "kind": "new",
+    "loyalty_id": "LYL-5011"
+  },
+  {
+    "visitor_id": "WV-0012",
+    "kind": "new",
+    "loyalty_id": "LYL-5012"
+  },
+  {
+    "visitor_id": "WV-0013",
+    "kind": "new",
+    "loyalty_id": "LYL-5013"
+  },
+  {
+    "visitor_id": "WV-0014",
+    "kind": "new",
+    "loyalty_id": "LYL-5014"
+  },
+  {
+    "visitor_id": "WV-0015",
+    "kind": "new",
+    "loyalty_id": "LYL-5015"
+  },
+  {
+    "visitor_id": "WV-0016",
+    "kind": "new",
+    "loyalty_id": "LYL-5016"
+  },
+  {
+    "visitor_id": "WV-0017",
+    "kind": "new",
+    "loyalty_id": "LYL-5017"
+  },
+  {
+    "visitor_id": "WV-0018",
+    "kind": "new",
+    "loyalty_id": "LYL-5018"
+  },
+  {
+    "visitor_id": "WV-0019",
+    "kind": "new",
+    "loyalty_id": "LYL-5019"
+  },
+  {
+    "visitor_id": "WV-0020",
+    "kind": "new",
+    "loyalty_id": "LYL-5020"
+  }
+]

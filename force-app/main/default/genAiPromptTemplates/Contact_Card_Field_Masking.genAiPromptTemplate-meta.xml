@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<GenAiPromptTemplate xmlns="http://soap.sforce.com/2006/04/metadata">
+    <activeVersionIdentifier>lEsenU5Zbktu+mV7gdxeVeiaMCMoOE4rgW+xRghOCpw=_1</activeVersionIdentifier>
+    <description>Drafts a contact card from five PII-classified Contact merge fields. Used to confirm Trust Layer field-based masking.</description>
+    <developerName>Contact_Card_Field_Masking</developerName>
+    <masterLabel>Contact Card Field Masking</masterLabel>
+    <overridable>false</overridable>
+    <templateVersions>
+        <content>You are a NovaHome service assistant. Write a two-sentence contact card for a service agent using ONLY the customer facts below. Never invent a value. If a value is missing, say it is missing.
+
+Customer facts:
+First Name: {!$Input:Contact.FirstName}
+Last Name: {!$Input:Contact.LastName}
+Email Address: {!$Input:Contact.Email}
+Phone Number: {!$Input:Contact.Phone}
+Mobile Phone Number: {!$Input:Contact.MobilePhone}
+
+Sentence 1: who the customer is.
+Sentence 2: how to reach the customer by email and phone.</content>
+        <inputs>
+            <apiName>Contact</apiName>
+            <definition>SOBJECT://Contact</definition>
+            <masterLabel>Contact</masterLabel>
+            <referenceName>Input:Contact</referenceName>
+            <required>true</required>
+        </inputs>
+        <isCitationEnabled>false</isCitationEnabled>
+        <primaryModel>sfdc_ai__DefaultOpenAIGPT4OmniMini</primaryModel>
+        <status>Published</status>
+        <versionIdentifier>lEsenU5Zbktu+mV7gdxeVeiaMCMoOE4rgW+xRghOCpw=_1</versionIdentifier>
+    </templateVersions>
+    <type>einstein_gpt__flex</type>
+    <visibility>Global</visibility>
+</GenAiPromptTemplate>

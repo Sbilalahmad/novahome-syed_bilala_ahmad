@@ -177,6 +177,10 @@
         <enabled>true</enabled>
     </classAccesses>
     <classAccesses>
+        <apexClass>GetCustomerValue</apexClass>
+        <enabled>true</enabled>
+    </classAccesses>
+    <classAccesses>
         <apexClass>GetLoyaltyInfo</apexClass>
         <enabled>true</enabled>
     </classAccesses>
@@ -246,4 +250,8 @@
         <tab>Shipment__c</tab>
         <visibility>Visible</visibility>
     </tabSettings>
+    <userPermissions>
+        <enabled>true</enabled>
+        <name>AllowViewKnowledge</name>
+    </userPermissions>
 </PermissionSet>
