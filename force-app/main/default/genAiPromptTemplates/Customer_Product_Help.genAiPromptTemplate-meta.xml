@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<GenAiPromptTemplate xmlns="http://soap.sforce.com/2006/04/metadata">
+    <activeVersionIdentifier>lEsenU5Zbktu+mV7gdxeVeiaMCMoOE4rgW+xRghOCpw=_3</activeVersionIdentifier>
+    <developerName>Customer_Product_Help</developerName>
+    <masterLabel>Customer Product Help</masterLabel>
+    <overridable>false</overridable>
+    <templateVersions>
+        <content>You are a NovaHome support assistant.
+
+Customer record (CRM warranties and Data 360 lifetime value):
+{{Apex.CustomerProductContext.Prompt}}
+
+Question: {{Input.Question}}
+
+Manual excerpts:
+{{EinsteinSearch.File_NovaHome_Product_Manuals_1Cx_Dyg45497f1b.results}}
+
+Answer in at most four sentences. Use the manual excerpts for steps and the customer record for warranty status. A warranty that ends today is still active today. Product names in the customer record can differ from manual names (for example, &quot;NovaHome Smart Refrigerator&quot; is the NovaFrost fridge). Mention the lifetime value only if the question asks about it. If the excerpts do not answer the question, say so.</content>
+        <inputs>
+            <apiName>Customer</apiName>
+            <definition>SOBJECT://Contact</definition>
+            <masterLabel>Customer</masterLabel>
+            <referenceName>Input.Customer</referenceName>
+            <required>true</required>
+        </inputs>
+        <inputs>
+            <apiName>Question</apiName>
+            <definition>primitive://String</definition>
+            <masterLabel>Question</masterLabel>
+            <referenceName>Input.Question</referenceName>
+            <required>true</required>
+        </inputs>
+        <isCitationEnabled>false</isCitationEnabled>
+        <primaryModel>sfdc_ai__DefaultGPT56Luna</primaryModel>
+        <status>Published</status>
+        <templateDataProviders>
+            <definition>apex://CustomerProductContext</definition>
+            <label>Get Customer Product Context</label>
+            <parameters>
+                <definition>primitive://String</definition>
+                <isRequired>true</isRequired>
+                <parameterName>customerId</parameterName>
+                <valueExpression>{{Input.Customer.Id}}</valueExpression>
+            </parameters>
+            <referenceName>Apex.CustomerProductContext</referenceName>
+        </templateDataProviders>
+        <templateDataProviders>
+            <definition>invocable://getEinsteinRetrieverResults/File_NovaHome_Product_Manuals_1Cx_Dyg45497f1b</definition>
+            <label>NovaHome Product Manuals Retriever</label>
+            <parameters>
+                <definition>primitive://String</definition>
+                <isRequired>true</isRequired>
+                <parameterName>searchText</parameterName>
+                <valueExpression>{{Input.Question}}</valueExpression>
+            </parameters>
+            <referenceName>EinsteinSearch.File_NovaHome_Product_Manuals_1Cx_Dyg45497f1b</referenceName>
+        </templateDataProviders>
+        <templateFormat>Jinja</templateFormat>
+        <versionIdentifier>lEsenU5Zbktu+mV7gdxeVeiaMCMoOE4rgW+xRghOCpw=_3</versionIdentifier>
+    </templateVersions>
+    <type>einstein_gpt__flex</type>
+    <visibility>Global</visibility>
+</GenAiPromptTemplate>

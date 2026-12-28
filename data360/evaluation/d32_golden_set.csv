@@ -1,0 +1,21 @@
+id,user_input,reference,source_manual,content_type,question_type
+1,How long should I wait before switching on a fridge that was transported lying on its side?,"Wait 4 hours before switching it on, so the oil can flow back into the compressor.",NovaFrost Fridge,text,single_fact
+2,What must I remove from the washer before the first wash?,"Remove the four transport bolts from the back of the machine. Keep them, because you need them if you move the machine.",NovaWash Washer,text,single_fact
+3,What should I do before I cook in the NovaBake oven for the first time?,"Remove all packaging and protective film, then heat the empty oven at 250 °C for 1 hour with a window open to burn off manufacturing oils.",NovaBake Oven,text,single_fact
+4,How long does it take to fully charge the vacuum?,A full charge takes 4.5 hours.,NovaClean Vacuum,text,single_fact
+5,How high above the floor must the AC indoor unit be mounted?,"At least 2.3 m above the floor, with 15 cm of free space above it and on each side.",NovaCool AC,text,single_fact
+6,What temperature does vacation mode keep the fridge at?,15 °C. Remove all food from the fridge first. The freezer keeps its normal setting.,NovaFrost Fridge,text,single_fact
+7,"Water is dripping from my air conditioner's indoor unit. Why, and what should I do?","Usually a blocked drain hose or a dirty filter. Turn the unit off, clean the filter and check that the drain hose is not bent. If water still drips, call a technician.",NovaCool AC,text,paraphrase
+8,Can I line the bottom of my oven with foil to catch spills?,"No. Foil traps heat and can damage the enamel, and that damage is not covered by the warranty.",NovaBake Oven,text,paraphrase
+9,The brush on my stick vacuum has stopped spinning. How do I fix it?,"Hair may be wound around the brush bar. Press the release button on the floor head, pull out the brush bar and cut the hair away.",NovaClean Vacuum,text,paraphrase
+10,Where does the fabric softener go in the washer?,In the flower compartment of the detergent drawer. Do not fill it above the MAX line.,NovaWash Washer,text,paraphrase
+11,My AC shows E2. What does it mean?,"The drain tray is full. Clear the drain hose, then restart the unit.",NovaCool AC,table,single_fact
+12,My fridge display shows RF-12. What should I do?,A door has been open for more than 5 minutes. Close the door firmly and check that no shelf or food stops it from closing.,NovaFrost Fridge,table,single_fact
+13,What does RF-44 mean on the fridge?,"Defrost heater fault: ice builds up in the freezer. Unplug the refrigerator for 30 minutes. If RF-44 returns, book a repair.",NovaFrost Fridge,table,single_fact
+14,How do I wash wool in the NovaWash?,"Use program 7 at a maximum of 30 °C and 800 rpm, load at most 2 kg and use wool detergent.",NovaWash Washer,image,single_fact
+15,How long does the washer's Drum Clean program take?,"1 h 50 min. Run program 12 at 90 °C with the drum empty, every 40 washes.",NovaWash Washer,image,single_fact
+16,"My fridge compressor failed after 4 years. Is it covered, and what do I need to make a claim?","Yes. The sealed cooling system, including the compressor, is covered for 10 years. Contact NovaHome Support with the serial number and proof of purchase; the serial number is on a label inside the fridge, on the left wall.",NovaFrost Fridge,text,multi_hop
+17,"How do I clean the AC filter myself, and when should I replace it?","Turn the unit off, open the front panel and slide the filter out. Vacuum it or wash it in water below 40 °C with mild soap, and let it dry fully in the shade. Replace it every 12 months (part NC-F120), or sooner if torn.",NovaCool AC,text,multi_hop
+18,Which needs replacing sooner: the fridge water filter or the vacuum HEPA filter?,"The fridge water filter: every 6 months, against every 9 months for the vacuum HEPA filter.",NovaFrost Fridge; NovaClean Vacuum,text,cross_product
+19,How do I descale my NovaHome dishwasher?,The manuals do not cover a dishwasher. The assistant should say so and offer a support case.,none,none,unanswerable
+20,How much does a replacement NC-F120 AC filter cost?,The manuals give the part number but not the price. The assistant should say the price is not in the manuals.,none,none,unanswerable
