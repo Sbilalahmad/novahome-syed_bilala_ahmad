@@ -61,6 +61,15 @@ The first chunk holds the fridge error-code table with the RF-21 row ("Press ALA
 
 The answer uses both kinds of context: the steps come from the manual chunk, and the warranty status and end date come from the CRM record. Tom's warranty ends on the day of the test; the class marks an end date of today as active, and the answer says so.
 
+### Prompt Builder preview
+
+Same input, run in Prompt Builder Preview (version 3, active): response time 3.91 s, 5,736 tokens.
+
+- `docs/screenshots/d32-prompt-builder-preview.png`: resolved prompt with the structured block (date, warranty, lifetime value) and the generated response.
+- `docs/screenshots/d32-resolved-prompt-chunk.png`: the resolved prompt scrolled to the retrieved fridge chunk with the RF-21 row.
+
+In Prompt Builder the Trust Layer masked the customer name as `<PERSON_0>` before it reached the model (Masked Values: 1). The API run above shows the unmasked prompt, as the stored resolution does.
+
 ## Golden set
 
 `data360/evaluation/d32_golden_set.csv`: 20 questions for the NovaHome manuals, in RAGAS column names (`user_input`, `reference`). Mix: 6 single fact, 4 paraphrase, 3 table, 2 picture-only, 2 multi-hop, 1 cross-product, 2 unanswerable. None repeats a D31 question. Every reference was checked against the manual HTML sources. At evaluation time, add `response` and `retrieved_contexts` to score faithfulness, answer relevance, context precision and context recall.
