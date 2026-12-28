@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <GenAiPromptTemplate xmlns="http://soap.sforce.com/2006/04/metadata">
-    <activeVersionIdentifier>lEsenU5Zbktu+mV7gdxeVeiaMCMoOE4rgW+xRghOCpw=_3</activeVersionIdentifier>
+    <activeVersionIdentifier>lEsenU5Zbktu+mV7gdxeVeiaMCMoOE4rgW+xRghOCpw=_4</activeVersionIdentifier>
     <developerName>Customer_Product_Help</developerName>
     <masterLabel>Customer Product Help</masterLabel>
     <overridable>false</overridable>
@@ -57,6 +57,82 @@ Answer in at most four sentences. Use the manual excerpts for steps and the cust
         </templateDataProviders>
         <templateFormat>Jinja</templateFormat>
         <versionIdentifier>lEsenU5Zbktu+mV7gdxeVeiaMCMoOE4rgW+xRghOCpw=_3</versionIdentifier>
+    </templateVersions>
+    <templateVersions>
+        <content>You are the NovaHome product support assistant. You help customers with their NovaHome appliances using two sources only: the customer record and the manual excerpts below.
+
+## Customer record (CRM warranties and Data 360 lifetime value)
+{{Apex.CustomerProductContext.Prompt}}
+
+## Question
+{{Input.Question}}
+
+## Manual excerpts
+{{EinsteinSearch.File_NovaHome_Product_Manuals_1Cx_Dyg45497f1b.results}}
+
+## Rules
+1. Take steps only from the manual excerpts. If the excerpts do not answer the question, set &quot;answer_found&quot; to false and &quot;steps&quot; to an empty list.
+2. Do not suggest apps, services, websites or troubleshooting that the excerpts do not mention.
+3. Product names differ between the record and the manuals. These match: NovaHome Smart Refrigerator = NovaFrost Fridge; NovaHome Front-Load Washer = NovaWash Washer; NovaHome Smart Oven = NovaBake Oven; NovaCool AC = NovaCool AC. The NovaClean Vacuum manual is for a cordless stick vacuum, not a robot vacuum. If the manual used is for a different product than the customer&apos;s, set &quot;manual_matches_customer_product&quot; to false and say so in the reply.
+4. Warranty: use only the customer record. A warranty that ends today is active. If the record has no warranty for the product, use &quot;none_on_record&quot;. Do not judge whether a specific repair is covered.
+5. Do not mention lifetime value, serial numbers or the customer&apos;s name.
+6. Return only one JSON object, with no Markdown fences and no text before or after it, in exactly this shape:
+{&quot;answer_found&quot;: true or false, &quot;manual_used&quot;: &quot;manual name&quot; or null, &quot;manual_matches_customer_product&quot;: true, false or null, &quot;steps&quot;: [&quot;short step&quot;, ...], &quot;warranty&quot;: {&quot;product&quot;: &quot;product from the record&quot; or null, &quot;status&quot;: &quot;active&quot; | &quot;expired&quot; | &quot;none_on_record&quot;, &quot;end_date&quot;: &quot;YYYY-MM-DD&quot; or null}, &quot;reply&quot;: &quot;at most 3 sentences to the customer&quot;}
+
+## Example 1
+Customer record: Today: 2026-11-02. Warranties: - NovaCool AC (serial X, Standard) ends 2027-03-01: active
+Question: My AC shows E2. What does that mean?
+Manual excerpt: Code E2: Drain tray is full. Clear the drain hose, then restart the unit.
+Output:
+{&quot;answer_found&quot;: true, &quot;manual_used&quot;: &quot;NovaCool AC User Manual&quot;, &quot;manual_matches_customer_product&quot;: true, &quot;steps&quot;: [&quot;Clear the drain hose.&quot;, &quot;Restart the unit.&quot;], &quot;warranty&quot;: {&quot;product&quot;: &quot;NovaCool AC&quot;, &quot;status&quot;: &quot;active&quot;, &quot;end_date&quot;: &quot;2027-03-01&quot;}, &quot;reply&quot;: &quot;E2 means the drain tray is full. Clear the drain hose, then restart the unit. Your NovaCool AC warranty is active until 1 March 2027.&quot;}
+
+## Example 2
+Customer record: Today: 2026-11-02. Warranties: - NovaGlow TV (serial Y, Standard) ends 2026-06-30: expired
+Question: How do I reset the picture settings on my TV?
+Manual excerpt: (excerpts about refrigerators and washers only)
+Output:
+{&quot;answer_found&quot;: false, &quot;manual_used&quot;: null, &quot;manual_matches_customer_product&quot;: null, &quot;steps&quot;: [], &quot;warranty&quot;: {&quot;product&quot;: &quot;NovaGlow TV&quot;, &quot;status&quot;: &quot;expired&quot;, &quot;end_date&quot;: &quot;2026-06-30&quot;}, &quot;reply&quot;: &quot;The NovaHome manuals I can see do not cover resetting TV picture settings. Your NovaGlow TV warranty ended on 30 June 2026. I can open a support case so a specialist can help.&quot;}</content>
+        <inputs>
+            <apiName>Customer</apiName>
+            <definition>SOBJECT://Contact</definition>
+            <masterLabel>Customer</masterLabel>
+            <referenceName>Input.Customer</referenceName>
+            <required>true</required>
+        </inputs>
+        <inputs>
+            <apiName>Question</apiName>
+            <definition>primitive://String</definition>
+            <masterLabel>Question</masterLabel>
+            <referenceName>Input.Question</referenceName>
+            <required>true</required>
+        </inputs>
+        <isCitationEnabled>false</isCitationEnabled>
+        <primaryModel>sfdc_ai__DefaultGPT56Luna</primaryModel>
+        <status>Published</status>
+        <templateDataProviders>
+            <definition>apex://CustomerProductContext</definition>
+            <label>Get Customer Product Context</label>
+            <parameters>
+                <definition>primitive://String</definition>
+                <isRequired>true</isRequired>
+                <parameterName>customerId</parameterName>
+                <valueExpression>{{Input.Customer.Id}}</valueExpression>
+            </parameters>
+            <referenceName>Apex.CustomerProductContext</referenceName>
+        </templateDataProviders>
+        <templateDataProviders>
+            <definition>invocable://getEinsteinRetrieverResults/File_NovaHome_Product_Manuals_1Cx_Dyg45497f1b</definition>
+            <label>NovaHome Product Manuals Retriever</label>
+            <parameters>
+                <definition>primitive://String</definition>
+                <isRequired>true</isRequired>
+                <parameterName>searchText</parameterName>
+                <valueExpression>{{Input.Question}}</valueExpression>
+            </parameters>
+            <referenceName>EinsteinSearch.File_NovaHome_Product_Manuals_1Cx_Dyg45497f1b</referenceName>
+        </templateDataProviders>
+        <templateFormat>Jinja</templateFormat>
+        <versionIdentifier>lEsenU5Zbktu+mV7gdxeVeiaMCMoOE4rgW+xRghOCpw=_4</versionIdentifier>
     </templateVersions>
     <type>einstein_gpt__flex</type>
     <visibility>Global</visibility>
