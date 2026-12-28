@@ -68,7 +68,7 @@ Same input, run in Prompt Builder Preview (version 3, active): response time 3.9
 - `docs/screenshots/d32-prompt-builder-preview.png`: resolved prompt with the structured block (date, warranty, lifetime value) and the generated response.
 - `docs/screenshots/d32-resolved-prompt-chunk.png`: the resolved prompt scrolled to the retrieved fridge chunk with the RF-21 row.
 
-In Prompt Builder the Trust Layer masked the customer name as `<PERSON_0>` before it reached the model (Masked Values: 1). The API run above shows the unmasked prompt, as the stored resolution does.
+In Prompt Builder the Trust Layer masked the customer name as `<PERSON_0>` before it reached the model (Masked Values: 1). The API run above returned the prompt with the name unmasked.
 
 ## Golden set
 
