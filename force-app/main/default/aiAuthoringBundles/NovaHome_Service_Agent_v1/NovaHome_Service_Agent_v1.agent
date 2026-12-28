@@ -53,6 +53,7 @@ start_agent agent_router:
             - order number, order status, delivery ETA, where is my order -> to_order_inquiry
             - warranty, warranty eligibility, coverage, serial number, warranty end date, warranty claim summary, warranty number (WRR-0001) -> to_warranty
             - customer lifetime value, total spend, how valuable a customer is, value tier -> to_customer_value
+            - product setup, settings, cleaning, filters, error codes (E4, RF-21, WE-03), troubleshooting, or warranty terms in a NovaHome product manual -> to_product_help
             - anything else -> to_out_of_scope
             Never invent order or warranty details.
 
@@ -63,6 +64,8 @@ start_agent agent_router:
                 description: "Route to warranty eligibility or warranty claim summary help"
             to_customer_value: @utils.transition to @subagent.customer_value
                 description: "Route customer lifetime value, total spend, or value tier questions"
+            to_product_help: @utils.transition to @subagent.product_help
+                description: "Product manual questions: setup, cleaning, error codes, troubleshooting, warranty terms"
             to_out_of_scope: @utils.transition to @subagent.out_of_scope
                 description: "Route unsupported requests"
 
@@ -196,3 +199,29 @@ subagent out_of_scope:
         instructions: |
             Politely explain you can only help with NovaHome order status, warranty eligibility, and customer value.
             Do not attempt unsupported actions. Ask the user if they want help with an order, warranty, or customer value question.
+
+subagent product_help:
+    label: "Product Help"
+    description: "Answer NovaHome product questions from the product manuals library"
+
+    reasoning:
+        instructions: |
+            Use search_manuals to retrieve content from the NovaHome Product Manuals library before answering.
+            Say which product the answer is for. Base the answer only on the retrieved content.
+            If the manuals do not answer the question, say so and offer to create a support case.
+        actions:
+            search_manuals: @actions.SearchManuals
+                description: "Search the NovaHome product manuals"
+                with searchText = ...
+    actions:
+        SearchManuals:
+            description: "NovaHome product manuals library"
+            label: "Get Information from NovaHome Product Manuals"
+            require_user_confirmation: False
+            include_in_progress_indicator: True
+            source: "File_NovaHome_Product_Manuals"
+            target: "retriever://File_NovaHome_Product_Manuals_1Cx_Dyg45497f1b"
+            inputs:
+                searchText: string
+                    description: "The customer's question, used to search the product manuals"
+                    is_required: True
