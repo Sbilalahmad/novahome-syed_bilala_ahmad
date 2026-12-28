@@ -39,6 +39,15 @@ The same 5 inputs were run on each version through `POST /services/data/v65.0/ei
 | Requested facts present | 5/5 | 5/5 |
 | Extra detail dropped | – | 480 °C in #2 (not asked for) |
 
+## Prompt Builder screenshots
+
+Input #4 (Mike Das, Robot Vacuum) run in Prompt Builder Preview on each version:
+
+- `docs/screenshots/d33-before-v3.png`: version 3. Free-text answer that reasons about what the warranty might cover and does not say the manual is for a stick vacuum. 4.19 s, 5,820 tokens.
+- `docs/screenshots/d33-after-v4.png`: version 4 (active). JSON answer with `manual_matches_customer_product: false`, a warning about the stick-vacuum manual and no coverage guessing. 5.22 s, 6,514 tokens.
+
+The Trust Layer masked the customer name as `<PERSON_0>` in both runs. Version 4 costs about 700 more tokens per call because of the rules and examples.
+
 ## Takeaways
 
 - The JSON shape made every answer report the same things, so a flow or agent can read `answer_found`, `steps` and `warranty.status` without parsing prose.
