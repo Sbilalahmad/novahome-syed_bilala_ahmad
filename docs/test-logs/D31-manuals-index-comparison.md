@@ -47,4 +47,14 @@ The library was added to `NovaHome Service Agent v1` as subagent `product_help` 
 
 ## Conclusion
 
-_To be written: which setting won, what happened with the table and the picture, and which setting to keep._
+**Winner: the 512-token library index.** It found every expected fact in the top 3 (15/15). On the 13 text and table questions, 512 and 256 tied: 11/13 at hit@1 and 13/13 at hit@3. Smaller chunks gave no gain on these short manuals. In question 10 they did harm: the 256 index split the self-cleaning section in two, so the half with 480 °C dropped to rank 3. With 512 tokens, most sections stay whole, and the chunk keeps the context that a question matches on.
+
+**Table.** Section-aware chunking turned each table row into a "Code / Meaning / What to do" item. Both table questions (AC E4 and fridge RF-21) ranked first on all three indexes. One fix was needed before ingestion: in a narrow table column, "RF-21" wrapped onto two lines and the PDF text read "RF-" and "21". Keeping the code column on one line fixed it. Check table PDFs for this before you upload them.
+
+**Picture.** Only the library index extracted the text inside the Quick Care Card picture, and both picture questions reached its top 3. The two indexes built with the Search Index wizard never read the picture, so they missed both questions. That loss comes from how the content was processed, not from chunk size. A fair 256 test on pictures would need a 256 index with picture text extraction turned on.
+
+**Enrichment.** The enriched index added 10 generated chunks, each a list of questions and entities. These chunks often ranked first but do not hold the answer, so hit@1 fell to 6/15, while hit@3 matched the 256 index (13/15). The answer chunk usually came second, so an agent that reads the top few results would still find it, but the generated chunks use up result slots. On this content, enrichment did not help.
+
+**Keep:** the library's 512-token index as the agent's retriever, which `product_help` already uses. Revisit 256 tokens or enrichment only for longer documents, and only with picture extraction on.
+
+Limits: 15 questions over 5 short manuals, and a hit is counted when the expected text appears in the chunk. The results show the direction, not a precise score.
