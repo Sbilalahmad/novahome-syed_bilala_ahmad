@@ -30,11 +30,14 @@ public with sharing class CreateEscalationCase {
         }
         insert cases;
 
+        // CaseNumber is an auto-number set by the database, so read it back after insert.
+        Map<Id, Case> saved = new Map<Id, Case>([SELECT Id, CaseNumber FROM Case WHERE Id IN :cases]);
+
         List<Result> results = new List<Result>();
         for (Integer i = 0; i < cases.size(); i++) {
             Result result = new Result();
             result.created = true;
-            result.caseNumber = cases[i].CaseNumber;
+            result.caseNumber = saved.get(cases[i].Id).CaseNumber;
             result.message = 'Support case created.';
             results.add(result);
         }

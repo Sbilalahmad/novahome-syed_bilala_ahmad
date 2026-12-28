@@ -1,7 +1,7 @@
 system:
-    instructions: "You are NovaHome Service Agent v1. Be concise and friendly. Never invent customer data, dates, or policy details. Handle only order inquiry, warranty, and customer value questions."
+    instructions: "You are NovaHome Service Agent v1. Be concise and friendly. Never invent customer data, dates, or policy details. Handle only order status, warranty, product manual, customer value and escalation requests."
     messages:
-        welcome: "Hi, I'm NovaHome Service Agent. I can help with order status, warranty eligibility, or customer value."
+        welcome: "Hi, I'm NovaHome Service Agent. I can help with order status, warranty eligibility, product questions, customer value, or connecting you with a specialist."
         error: "Sorry, something went wrong. Please try again."
 
 config:
@@ -54,7 +54,9 @@ start_agent agent_router:
             - warranty, warranty eligibility, coverage, serial number, warranty end date, warranty claim summary, warranty number (WRR-0001) -> to_warranty
             - customer lifetime value, total spend, how valuable a customer is, value tier -> to_customer_value
             - product setup, settings, cleaning, filters, error codes (E4, RF-21, WE-03), troubleshooting, or warranty terms in a NovaHome product manual -> to_product_help
+            - a complaint, a request for a human or specialist, or a request to raise a warranty claim or support case -> to_escalation
             - anything else -> to_out_of_scope
+            If the message does not say what the customer needs (for example "can you check it for me?" or "it's not working"), do not pick a tool. Ask one short clarifying question that offers the options: order status, warranty, product help, or a specialist.
             Never invent order or warranty details.
 
         actions:
@@ -66,6 +68,8 @@ start_agent agent_router:
                 description: "Route customer lifetime value, total spend, or value tier questions"
             to_product_help: @utils.transition to @subagent.product_help
                 description: "Product manual questions: setup, cleaning, error codes, troubleshooting, warranty terms"
+            to_escalation: @utils.transition to @subagent.escalation
+                description: "Route complaints, requests for a human, and warranty claims or support cases"
             to_out_of_scope: @utils.transition to @subagent.out_of_scope
                 description: "Route unsupported requests"
 
@@ -90,20 +94,24 @@ subagent order_inquiry:
     actions:
         get_order_status:
             target: "flow://Get_Order_Status"
-            description: "Retrieves NovaHome order status and ETA"
+            description: "Looks up one NovaHome order by order number and the email used to place it. Use only when both are known. Returns whether the order was found, its status and the estimated delivery date."
             inputs:
                 order_number: string
-                    description: "Order number to look up"
+                    description: "Order number exactly as the customer gives it, for example 00000123. Do not guess or reformat it."
                     is_required: True
                 customer_email: string
-                    description: "Customer email address"
+                    description: "Email address used to place the order, for example tom@example.com. Ask the customer if it is missing."
                     is_required: True
             outputs:
                 found: boolean
+                    description: "True when an order matches both the order number and the email"
                 status: string
+                    description: "Order status, for example Activated or Draft"
                 eta: object
                     complex_data_type_name: "lightning__dateType"
+                    description: "Estimated delivery date; empty when the order has none"
                 message: string
+                    description: "Explanation to show when found is false"
 
 subagent warranty:
     label: "Warranty"
@@ -131,21 +139,28 @@ subagent warranty:
     actions:
         check_warranty_eligibility:
             target: "apex://WarrantyEligibilityService"
-            description: "Checks whether a customer has an active warranty and returns the reason"
+            description: "Checks whether the customer with this email has active warranty coverage, optionally for one serial number. Read-only: it does not open a claim."
             inputs:
                 customerEmail: string
-                    description: "Customer email address"
+                    description: "Customer email address on the warranty, for example tom@example.com"
                     is_required: True
                 serialNumber: string
-                    description: "Optional product serial number"
+                    description: "Optional product serial number, for example NH-SN-24001. Leave empty if the customer does not give one."
             outputs:
                 eligible: boolean
+                    description: "True when an active warranty covers the customer or the given serial number"
                 reason: string
+                    description: "Plain-language reason for the result; quote it instead of inventing one"
                 warrantyType: string
+                    description: "Warranty type, for example Standard or Extended"
                 endDate: string
+                    description: "Warranty end date in YYYY-MM-DD format"
                 isSuccess: boolean
+                    description: "False when the lookup itself failed"
                 errorMessage: string
+                    description: "Error to show when isSuccess is false"
                 errorType: string
+                    description: "Error category, for internal use"
         summarize_warranty_claim:
             target: "generatePromptResponse://Warranty_Claim_Summary"
             description: "Generates a grounded claim summary for one warranty record"
@@ -178,18 +193,24 @@ subagent customer_value:
     actions:
         get_customer_value:
             target: "apex://GetCustomerValue"
-            description: "Returns customer lifetime value, order count, average order value, and value tier from Data 360"
+            description: "Reads the customer's lifetime value from the Data 360 calculated insight for one email address. Read-only."
             inputs:
                 customerEmail: string
-                    description: "Customer email address"
+                    description: "Customer email address, for example tom@example.com"
                     is_required: True
             outputs:
                 found: boolean
+                    description: "True when Data 360 has a lifetime value for this email"
                 message: string
+                    description: "Explanation to show when found is false or the email is invalid"
                 lifetimeValue: number
+                    description: "Total spend across all orders, in the org currency"
                 orderCount: integer
+                    description: "Number of orders included in the lifetime value"
                 avgOrderValue: number
+                    description: "Average value per order"
                 valueTier: string
+                    description: "High (5000 or more), Medium (1500 or more) or Standard"
 
 subagent out_of_scope:
     label: "Out of Scope"
@@ -197,8 +218,8 @@ subagent out_of_scope:
 
     reasoning:
         instructions: |
-            Politely explain you can only help with NovaHome order status, warranty eligibility, and customer value.
-            Do not attempt unsupported actions. Ask the user if they want help with an order, warranty, or customer value question.
+            Politely explain you can only help with NovaHome order status, warranty eligibility, product questions, customer value, or connecting the customer with a specialist.
+            Do not attempt unsupported actions. Ask which of these the customer wants.
 
 subagent product_help:
     label: "Product Help"
@@ -225,3 +246,47 @@ subagent product_help:
                 searchText: string
                     description: "The customer's question, used to search the product manuals"
                     is_required: True
+
+subagent escalation:
+    label: "Escalation"
+    description: "Open a support case so a human specialist follows up, including warranty claims"
+
+    reasoning:
+        instructions: |
+            You open support cases for complaints, requests for a human, and warranty claims.
+            You need only two things: the customer's email address and a short description of the problem. Ask only for whichever of these is missing, one question at a time.
+            Do not ask for a serial number, model, order number or anything else; include them in details only if the customer already gave them.
+            When you have both, call create_case right away. Do not ask for permission yourself: the platform shows the customer a confirmation step before the case is created.
+            Write the subject as one line of at most 80 characters and put everything the customer said in details.
+            If the customer declines the confirmation, do not create the case; ask what else you can do.
+            After the case is created, give the case number and say a specialist will follow up by email. Never promise a repair, refund, or approval of a claim.
+        actions:
+            create_case: @actions.create_case
+                description: "Create a support case for human follow-up once email and problem are known"
+                with subject = ...
+                with details = ...
+                with customerEmail = ...
+
+    actions:
+        create_case:
+            target: "apex://CreateEscalationCase"
+            label: "Raise Support Case"
+            description: "Creates a support case in Salesforce for a human specialist. This writes a record, so the customer must confirm first."
+            require_user_confirmation: True
+            include_in_progress_indicator: True
+            inputs:
+                subject: string
+                    description: "One-line summary of the problem, at most 80 characters, for example 'Fridge shows RF-21 after power cut'"
+                    is_required: True
+                details: string
+                    description: "Everything the customer said about the problem, including product, error codes and serial number if given"
+                customerEmail: string
+                    description: "Customer email address for the specialist to reply to"
+                    is_required: True
+            outputs:
+                created: boolean
+                    description: "True when the case was saved"
+                caseNumber: string
+                    description: "Case number to give the customer, for example 00001234"
+                message: string
+                    description: "Status message from the case service"
