@@ -53,4 +53,6 @@ Only one test case was created (00001047, from the accepted CLI test).
 
 - `sf agent publish authoring-bundle -n NovaHome_Service_Agent_v1`: success (3 components deployed).
 - `sf agent activate -n NovaHome_Service_Agent_v1 --version 1`: BotVersion 1 is Active (11:42 UTC, 28 Dec 2026).
+- `docs/screenshots/d34-builder-active.png`: Agentforce Builder shows Version 1 as Active (with a Deactivate button), and the canvas shows the new Escalation subagent beside the other five.
+- `docs/screenshots/d34-require-confirmation.png`: the Raise Support Case action in Builder with the output descriptions and "Require user confirmation" ticked.
 - A CLI preview of the published agent (`sf agent preview start --api-name NovaHome_Service_Agent_v1`) fails with "Precondition Failed: Unable to load agent config: Invalid Config". The published FAQ agent gives the same error in this org, so it comes from the published-agent preview path, not from these changes. The draft tests above ran on the same script.
