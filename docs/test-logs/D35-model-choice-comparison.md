@@ -47,6 +47,14 @@ The Model Builder page (AI Models → Generate) shows the model and its parent m
 
 Screenshot: `docs/screenshots/d35-configured-model.png`.
 
+### Model Playground check
+
+Model Builder → Generate → the new model → Edit opens Model Playground with the configured model selected. Test prompt, sent with no grounding: "A NovaFrost fridge shows error RF-21. In one sentence, what should the customer check first?"
+
+Response time was 3.29 s. Without the manual, the model said it had no reliable information on RF-21 and pointed to the user manual or NovaFrost support. It did not invent a fix. The grounded template run in section 4 gives the real answer from the manual (power cut over 2 hours, press ALARM for 3 seconds). Update was not clicked, so the model settings did not change.
+
+Screenshot: `docs/screenshots/d35-model-playground.png`.
+
 ## 3. Prompt template switch
 
 `Customer_Product_Help` version 5 is a copy of version 4 (the D33 JSON + few-shot prompt) with one change: `primaryModel` is the configured model instead of `sfdc_ai__DefaultGPT56Luna`. A custom configured model is referenced by its API name without a namespace.
