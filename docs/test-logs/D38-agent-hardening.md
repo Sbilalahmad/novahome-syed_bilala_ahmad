@@ -168,6 +168,17 @@ Screenshots:
 - `docs/screenshots/d38-builder-repeated-failure-escalation.png`: scene 2. The Optimizer summary says the agent "incremented the failed_lookups to two, and automatically transitioned to escalation".
 - `docs/screenshots/d38-escalated-case-in-queue.png`: case 00001051 with Case Owner NovaHome Escalations and Priority High, created by the EinsteinServiceAgent User.
 
+## 5. Agent preview after activation
+
+- `docs/screenshots/d38-agent-preview-raise-warranty-claim.png`: Builder Live Test.
+  - "I want to raise a warranty claim. My fridge stopped cooling. Email priya.kapoor@example.com" goes Router → Warranty.
+  - The agent asks for "yes" or "no", then runs the action `raise warranty claim`.
+  - It replies "Your warranty claim was created as case 00001053 … the claim is not yet approved". Output Evaluation: GROUNDED.
+- `docs/screenshots/d38-agent-preview-active-v4-error.png`: Live Test on the active BotVersion 4 shows "Something went wrong. Refresh and try again."
+  - This is the same published-version preview issue seen since D34.
+  - The first screenshot was therefore taken on draft Version 5, made with **New Version** from Version 4 with no changes.
+  - Version 5 is not committed or activated; Version 4 stays live.
+
 ## State after D38
 
 - The D38 script was published on 2 Jan 2027 (`sf agent publish authoring-bundle`) and activated as **BotVersion 4**. Versions 1–3 are inactive.
