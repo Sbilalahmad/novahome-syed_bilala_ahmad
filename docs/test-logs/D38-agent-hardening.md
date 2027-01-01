@@ -170,7 +170,8 @@ Screenshots:
 
 ## State after D38
 
-- The Service Agent draft (Version 4 in Builder) has the D38 script. It is deployed and validated, but not yet committed, published or activated. Live is still BotVersion 3.
+- The D38 script was published on 2 Jan 2027 (`sf agent publish authoring-bundle`) and activated as **BotVersion 4**. Versions 1–3 are inactive.
+- The published-agent preview (`sf agent preview start --api-name`) still fails in this org with "Precondition Failed", the same issue seen since D34. The same script passed in draft, both in Builder Live Test and in the CLI authoring-bundle preview.
 - `Cited_Product_Answer`: v2 active (GPT 5.6 Luna). v3 is Claude and v4 is Gemini, both inactive.
-- The queue, Apex and permission set changes are live in the org, and the live BotVersion 3 uses them too. Its `create_case` does not send a reason, so those cases get Medium priority and go to the queue.
+- The queue, Apex and permission set changes are live in the org.
 - Test cases 00001048–00001052 were created in the dev org.
