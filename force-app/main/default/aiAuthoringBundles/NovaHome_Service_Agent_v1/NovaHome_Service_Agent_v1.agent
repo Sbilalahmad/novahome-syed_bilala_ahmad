@@ -225,18 +225,34 @@ subagent out_of_scope:
 
 subagent product_help:
     label: "Product Help"
-    description: "Answer NovaHome product questions from the product manuals library"
+    description: "Answer NovaHome product questions from the product manuals and past support cases, with sources"
 
     reasoning:
         instructions: |
-            Use search_manuals to retrieve content from the NovaHome Product Manuals library before answering.
-            Say which product the answer is for. Base the answer only on the retrieved content.
-            If the manuals do not answer the question, say so and offer to create a support case.
+            For every product question, call answer_with_citations in this same turn with the customer's question, before replying.
+            The result is a JSON object with "answer" and "source_ids". Reply with the answer text, then a line "Sources:" followed by the source ids, written as readable names (for example "NovaFrost Fridge User Manual" or "Case 00001012").
+            Do not add facts that are not in the answer. If source_ids is empty, say the manuals do not cover it and offer to create a support case.
+            Use search_manuals only if answer_with_citations returns an error.
         actions:
+            answer_with_citations: @actions.answer_with_citations
+                description: "Answer a product question from the manuals and past cases and return the sources used"
+                with "Input:Question" = ...
             search_manuals: @actions.SearchManuals
-                description: "Search the NovaHome product manuals"
+                description: "Fallback search of the NovaHome product manuals"
                 with searchText = ...
     actions:
+        answer_with_citations:
+            target: "generatePromptResponse://Cited_Product_Answer"
+            description: "Answers one NovaHome product question using the manuals-and-cases ensemble retriever. Returns JSON with the answer and the ids of the sources it used."
+            inputs:
+                "Input:Question": string
+                    description: "The customer's product question in their own words, for example 'My fridge shows RF-21. What should I do?'"
+                    is_required: True
+            outputs:
+                promptResponse: string
+                    description: "JSON object: {\"answer\": text, \"source_ids\": [manual file names or Case numbers]}"
+                    is_used_by_planner: True
+                    is_displayable: False
         SearchManuals:
             description: "NovaHome product manuals library"
             label: "Get Information from NovaHome Product Manuals"

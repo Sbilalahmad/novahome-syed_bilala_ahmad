@@ -1,0 +1,14 @@
+[
+ {
+  "utterance": "My fridge shows RF-44. What does it mean?",
+  "reply": "RF-44 indicates a defrost heater fault, which can cause ice to build up in the freezer. Unplug the refrigerator for 30 minutes; if RF-44 returns, you should book a repair.\n\nSources: NovaFrost Fridge User Manual"
+ },
+ {
+  "utterance": "How do I wash wool in my NovaWash?",
+  "reply": "Select Program 7, load no more than 2 kg of wool, use wool detergent, and set the temperature no higher than 30 \u00b0C with a maximum spin speed of 800 rpm.\n\nSources: NovaWash Washer User Manual"
+ },
+ {
+  "utterance": "How do I descale my NovaHome dishwasher?",
+  "reply": "The NovaHome manuals provided do not cover how to descale a dishwasher. I can open a support case for further assistance.\n\nSources: Manuals do not cover this topic."
+ }
+]
