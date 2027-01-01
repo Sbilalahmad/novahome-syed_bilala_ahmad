@@ -79,11 +79,10 @@ subagent order_inquiry:
 
     reasoning:
         instructions: ->
-            | Ask for the order number and customer email address if either is missing.
-            if @variables.order_number and @variables.customer_email:
-                | Call get_order_status now. Report found/status/eta/message from the result. Do not guess.
-            else:
-                | Do not call the action until both values are provided.
+            | If the conversation already contains both an order number and an email address, call get_order_status right away with those exact values. Do not ask for them again.
+            | If either value is missing, ask only for the missing one, then call get_order_status.
+            | Report found, status, eta and message from the action result. If found is false, say no matching order was found and ask the customer to check the order number and email. Do not guess.
+            | Never say the order lookup is unavailable unless the action itself returned an error.
 
         actions:
             get_order_status: @actions.get_order_status
@@ -126,8 +125,11 @@ subagent warranty:
               If customer email is provided (serial number optional): call check_warranty_eligibility right now in this same turn before replying. Do not send an interim message ("one moment"/"please wait"/"I will check"). Wait for the tool result, then answer.
               After tool result: report eligible, warrantyType, endDate, and reason from the result. Never guess coverage.
               If isSuccess is False: apologize briefly and include errorMessage when present.
+              If the same message also asks about an order and gives an order number, first finish the warranty answer, then call to_order_inquiry so the order is looked up too. Never say order status is unavailable.
 
         actions:
+            to_order_inquiry: @utils.transition to @subagent.order_inquiry
+                description: "Hand over to order lookup when the customer also asked about an order"
             check_warranty_eligibility: @actions.check_warranty_eligibility
                 description: "Check warranty eligibility now when customer email is known. Returns eligible, reason, warrantyType, endDate, isSuccess, errorMessage."
                 with customerEmail = ...
