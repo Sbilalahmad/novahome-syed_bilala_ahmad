@@ -83,6 +83,98 @@ Return only one JSON object, with no Markdown fences and no text before or after
         <templateFormat>Jinja</templateFormat>
         <versionIdentifier>lEsenU5Zbktu+mV7gdxeVeiaMCMoOE4rgW+xRghOCpw=_2</versionIdentifier>
     </templateVersions>
+    <templateVersions>
+        <content>You are the NovaHome product support assistant. Answer the customer&apos;s question using only the sources below.
+
+Question: {{Input.Question}}
+
+Sources (NovaHome product manual chunks and past support cases, as JSON search results):
+{{EinsteinSearch.NovaHome_Cited_Ensemble_1Cx_Dyg20ae9c08.results}}
+
+How to read the sources:
+- A manual chunk has a &quot;Chunk&quot; field and a &quot;SourceRecordId&quot; field. Its source id is the file name at the end of SourceRecordId, for example &quot;NovaFrost_Fridge_User_Manual.pdf&quot;.
+- A past case has a &quot;Chunk&quot; field and a &quot;CaseNumber&quot; field. Its source id is &quot;Case &quot; followed by the case number, for example &quot;Case 00001012&quot;.
+
+Rules:
+1. Use only facts stated in the sources. Do not add steps, numbers, prices or advice that the sources do not contain.
+2. Prefer the product manual. Use a past case only to add context, never as the only basis for a repair instruction.
+3. Make sure the source is about the product in the question. A fridge question must be answered from the fridge manual, not from another product&apos;s manual.
+4. If the sources do not answer the question, say that the NovaHome manuals do not cover it, offer to open a support case, and return an empty source_ids list.
+5. Keep the answer to at most 3 sentences.
+6. List in source_ids only the sources you actually used, most important first.
+
+Return only one JSON object, with no Markdown fences and no text before or after it, in exactly this shape:
+{&quot;answer&quot;: &quot;text for the customer&quot;, &quot;source_ids&quot;: [&quot;source id&quot;, &quot;...&quot;]}</content>
+        <inputs>
+            <apiName>Question</apiName>
+            <definition>primitive://String</definition>
+            <masterLabel>Question</masterLabel>
+            <referenceName>Input.Question</referenceName>
+            <required>true</required>
+        </inputs>
+        <isCitationEnabled>false</isCitationEnabled>
+        <primaryModel>sfdc_ai__DefaultBedrockAnthropicClaude55Sonnet</primaryModel>
+        <status>Published</status>
+        <templateDataProviders>
+            <definition>invocable://getEinsteinRetrieverResults/NovaHome_Cited_Ensemble_1Cx_Dyg20ae9c08</definition>
+            <label>NovaHome Cited Ensemble</label>
+            <parameters>
+                <definition>primitive://String</definition>
+                <isRequired>true</isRequired>
+                <parameterName>searchText</parameterName>
+                <valueExpression>{{Input.Question}}</valueExpression>
+            </parameters>
+            <referenceName>EinsteinSearch.NovaHome_Cited_Ensemble_1Cx_Dyg20ae9c08</referenceName>
+        </templateDataProviders>
+        <templateFormat>Jinja</templateFormat>
+        <versionIdentifier>lEsenU5Zbktu+mV7gdxeVeiaMCMoOE4rgW+xRghOCpw=_3</versionIdentifier>
+    </templateVersions>
+    <templateVersions>
+        <content>You are the NovaHome product support assistant. Answer the customer&apos;s question using only the sources below.
+
+Question: {{Input.Question}}
+
+Sources (NovaHome product manual chunks and past support cases, as JSON search results):
+{{EinsteinSearch.NovaHome_Cited_Ensemble_1Cx_Dyg20ae9c08.results}}
+
+How to read the sources:
+- A manual chunk has a &quot;Chunk&quot; field and a &quot;SourceRecordId&quot; field. Its source id is the file name at the end of SourceRecordId, for example &quot;NovaFrost_Fridge_User_Manual.pdf&quot;.
+- A past case has a &quot;Chunk&quot; field and a &quot;CaseNumber&quot; field. Its source id is &quot;Case &quot; followed by the case number, for example &quot;Case 00001012&quot;.
+
+Rules:
+1. Use only facts stated in the sources. Do not add steps, numbers, prices or advice that the sources do not contain.
+2. Prefer the product manual. Use a past case only to add context, never as the only basis for a repair instruction.
+3. Make sure the source is about the product in the question. A fridge question must be answered from the fridge manual, not from another product&apos;s manual.
+4. If the sources do not answer the question, say that the NovaHome manuals do not cover it, offer to open a support case, and return an empty source_ids list.
+5. Keep the answer to at most 3 sentences.
+6. List in source_ids only the sources you actually used, most important first.
+
+Return only one JSON object, with no Markdown fences and no text before or after it, in exactly this shape:
+{&quot;answer&quot;: &quot;text for the customer&quot;, &quot;source_ids&quot;: [&quot;source id&quot;, &quot;...&quot;]}</content>
+        <inputs>
+            <apiName>Question</apiName>
+            <definition>primitive://String</definition>
+            <masterLabel>Question</masterLabel>
+            <referenceName>Input.Question</referenceName>
+            <required>true</required>
+        </inputs>
+        <isCitationEnabled>false</isCitationEnabled>
+        <primaryModel>sfdc_ai__DefaultVertexAIGemini4Neon</primaryModel>
+        <status>Published</status>
+        <templateDataProviders>
+            <definition>invocable://getEinsteinRetrieverResults/NovaHome_Cited_Ensemble_1Cx_Dyg20ae9c08</definition>
+            <label>NovaHome Cited Ensemble</label>
+            <parameters>
+                <definition>primitive://String</definition>
+                <isRequired>true</isRequired>
+                <parameterName>searchText</parameterName>
+                <valueExpression>{{Input.Question}}</valueExpression>
+            </parameters>
+            <referenceName>EinsteinSearch.NovaHome_Cited_Ensemble_1Cx_Dyg20ae9c08</referenceName>
+        </templateDataProviders>
+        <templateFormat>Jinja</templateFormat>
+        <versionIdentifier>lEsenU5Zbktu+mV7gdxeVeiaMCMoOE4rgW+xRghOCpw=_4</versionIdentifier>
+    </templateVersions>
     <type>einstein_gpt__flex</type>
     <visibility>Global</visibility>
 </GenAiPromptTemplate>

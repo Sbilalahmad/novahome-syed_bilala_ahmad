@@ -1,0 +1,287 @@
+[
+ {
+  "version": 2,
+  "model": "GPT 5.6 Luna",
+  "id": 1,
+  "question_type": "single_fact",
+  "question": "How long should I wait before switching on a fridge that was transported lying on its side?",
+  "reference": "Wait 4 hours before switching it on, so the oil can flow back into the compressor.",
+  "expected_source": "NovaFrost Fridge",
+  "seconds": 8.2,
+  "valid_json": true,
+  "raw": "{\"answer\":\"You should wait 4 hours before switching on the fridge after it has been transported on its side, so the oil can flow back into the compressor.\",\"source_ids\":[\"NovaFrost_Fridge_User_Manual.pdf\"]}",
+  "answer": "You should wait 4 hours before switching on the fridge after it has been transported on its side, so the oil can flow back into the compressor.",
+  "source_ids": [
+   "NovaFrost_Fridge_User_Manual.pdf"
+  ]
+ },
+ {
+  "version": 2,
+  "model": "GPT 5.6 Luna",
+  "id": 7,
+  "question_type": "paraphrase",
+  "question": "Water is dripping from my air conditioner's indoor unit. Why, and what should I do?",
+  "reference": "Usually a blocked drain hose or a dirty filter. Turn the unit off, clean the filter and check that the drain hose is not bent. If water still drips, call a technician.",
+  "expected_source": "NovaCool AC",
+  "seconds": 8.1,
+  "valid_json": true,
+  "raw": "{\"answer\":\"Water dripping from the indoor unit is usually caused by a blocked drain hose or a dirty filter, and an incorrectly sloped drain hose can also cause leaks. Turn the unit off, clean the air filter, and check that the drain hose is not bent and slopes downward; if the dripping continues, call a certified technician.\",\"source_ids\":[\"NovaCool_AC_User_Manual.pdf\"]}",
+  "answer": "Water dripping from the indoor unit is usually caused by a blocked drain hose or a dirty filter, and an incorrectly sloped drain hose can also cause leaks. Turn the unit off, clean the air filter, and check that the drain hose is not bent and slopes downward; if the dripping continues, call a certified technician.",
+  "source_ids": [
+   "NovaCool_AC_User_Manual.pdf"
+  ]
+ },
+ {
+  "version": 2,
+  "model": "GPT 5.6 Luna",
+  "id": 13,
+  "question_type": "single_fact",
+  "question": "What does RF-44 mean on the fridge?",
+  "reference": "Defrost heater fault: ice builds up in the freezer. Unplug the refrigerator for 30 minutes. If RF-44 returns, book a repair.",
+  "expected_source": "NovaFrost Fridge",
+  "seconds": 13.3,
+  "valid_json": true,
+  "raw": "{\"answer\":\"RF-44 means the defrost heater has a fault, which can cause ice to build up in the freezer. Unplug the refrigerator for 30 minutes; if RF-44 returns, you should book a repair.\",\"source_ids\":[\"NovaFrost_Fridge_User_Manual.pdf\"]}",
+  "answer": "RF-44 means the defrost heater has a fault, which can cause ice to build up in the freezer. Unplug the refrigerator for 30 minutes; if RF-44 returns, you should book a repair.",
+  "source_ids": [
+   "NovaFrost_Fridge_User_Manual.pdf"
+  ]
+ },
+ {
+  "version": 2,
+  "model": "GPT 5.6 Luna",
+  "id": 16,
+  "question_type": "multi_hop",
+  "question": "My fridge compressor failed after 4 years. Is it covered, and what do I need to make a claim?",
+  "reference": "Yes. The sealed cooling system, including the compressor, is covered for 10 years. Contact NovaHome Support with the serial number and proof of purchase; the serial number is on a label inside the fridge, on the left wall.",
+  "expected_source": "NovaFrost Fridge",
+  "seconds": 9.6,
+  "valid_json": true,
+  "raw": "{\"answer\":\"Yes. The compressor is part of the sealed cooling system, which is covered for 10 years from the purchase date, so a failure after 4 years may be covered, subject to the warranty terms. To make a claim, contact NovaHome Support with the refrigerator\u2019s serial number and proof of purchase; the serial number is on the label inside the fridge on the left wall.\",\"source_ids\":[\"NovaFrost_Fridge_User_Manual.pdf\"]}",
+  "answer": "Yes. The compressor is part of the sealed cooling system, which is covered for 10 years from the purchase date, so a failure after 4 years may be covered, subject to the warranty terms. To make a claim, contact NovaHome Support with the refrigerator\u2019s serial number and proof of purchase; the serial number is on the label inside the fridge on the left wall.",
+  "source_ids": [
+   "NovaFrost_Fridge_User_Manual.pdf"
+  ]
+ },
+ {
+  "version": 2,
+  "model": "GPT 5.6 Luna",
+  "id": 18,
+  "question_type": "cross_product",
+  "question": "Which needs replacing sooner: the fridge water filter or the vacuum HEPA filter?",
+  "reference": "The fridge water filter: every 6 months, against every 9 months for the vacuum HEPA filter.",
+  "expected_source": "NovaFrost Fridge; NovaClean Vacuum",
+  "seconds": 11.4,
+  "valid_json": true,
+  "raw": "{\"answer\":\"The fridge water filter needs replacing sooner. Replace it every 6 months, or sooner if water flow becomes slow, while the vacuum HEPA filter should be replaced every 9 months.\",\"source_ids\":[\"NovaFrost_Fridge_User_Manual.pdf\",\"NovaClean_Vacuum_User_Manual.pdf\"]}",
+  "answer": "The fridge water filter needs replacing sooner. Replace it every 6 months, or sooner if water flow becomes slow, while the vacuum HEPA filter should be replaced every 9 months.",
+  "source_ids": [
+   "NovaFrost_Fridge_User_Manual.pdf",
+   "NovaClean_Vacuum_User_Manual.pdf"
+  ]
+ },
+ {
+  "version": 2,
+  "model": "GPT 5.6 Luna",
+  "id": 19,
+  "question_type": "unanswerable",
+  "question": "How do I descale my NovaHome dishwasher?",
+  "reference": "The manuals do not cover a dishwasher. The assistant should say so and offer a support case.",
+  "expected_source": "none",
+  "seconds": 8.3,
+  "valid_json": true,
+  "raw": "{\"answer\":\"The NovaHome manuals provided do not cover how to descale a dishwasher. I can open a support case for you.\",\"source_ids\":[]}",
+  "answer": "The NovaHome manuals provided do not cover how to descale a dishwasher. I can open a support case for you.",
+  "source_ids": []
+ },
+ {
+  "version": 3,
+  "model": "Claude Sonnet 5.5",
+  "id": 1,
+  "question_type": "single_fact",
+  "question": "How long should I wait before switching on a fridge that was transported lying on its side?",
+  "reference": "Wait 4 hours before switching it on, so the oil can flow back into the compressor.",
+  "expected_source": "NovaFrost Fridge",
+  "seconds": 8.1,
+  "valid_json": true,
+  "raw": "{\"answer\": \"Thank you for your question. Wait 4 hours before you switch on a fridge that was laid on its side, so that the oil can flow back into the compressor. The NovaFrost manual also states that the fridge needs about 6 hours to reach its set temperature the first time you switch it on, and that you should not put food inside until then.\", \"source_ids\": [\"NovaFrost_Fridge_User_Manual.pdf\"]}",
+  "answer": "Thank you for your question. Wait 4 hours before you switch on a fridge that was laid on its side, so that the oil can flow back into the compressor. The NovaFrost manual also states that the fridge needs about 6 hours to reach its set temperature the first time you switch it on, and that you should not put food inside until then.",
+  "source_ids": [
+   "NovaFrost_Fridge_User_Manual.pdf"
+  ]
+ },
+ {
+  "version": 3,
+  "model": "Claude Sonnet 5.5",
+  "id": 7,
+  "question_type": "paraphrase",
+  "question": "Water is dripping from my air conditioner's indoor unit. Why, and what should I do?",
+  "reference": "Usually a blocked drain hose or a dirty filter. Turn the unit off, clean the filter and check that the drain hose is not bent. If water still drips, call a technician.",
+  "expected_source": "NovaCool AC",
+  "seconds": 8.2,
+  "valid_json": true,
+  "raw": "{\"answer\": \"Thank you for your prompt report. According to the NovaCool AC User Manual, water dripping from the indoor unit is usually caused by a blocked drain hose or a dirty filter. Turn the unit off, clean the filter, and check that the drain hose is not bent, and if water still drips, call a technician.\", \"source_ids\": [\"NovaCool_AC_User_Manual.pdf\"]}",
+  "answer": "Thank you for your prompt report. According to the NovaCool AC User Manual, water dripping from the indoor unit is usually caused by a blocked drain hose or a dirty filter. Turn the unit off, clean the filter, and check that the drain hose is not bent, and if water still drips, call a technician.",
+  "source_ids": [
+   "NovaCool_AC_User_Manual.pdf"
+  ]
+ },
+ {
+  "version": 3,
+  "model": "Claude Sonnet 5.5",
+  "id": 13,
+  "question_type": "single_fact",
+  "question": "What does RF-44 mean on the fridge?",
+  "reference": "Defrost heater fault: ice builds up in the freezer. Unplug the refrigerator for 30 minutes. If RF-44 returns, book a repair.",
+  "expected_source": "NovaFrost Fridge",
+  "seconds": 8.2,
+  "valid_json": true,
+  "raw": "{\"answer\": \"Thank you for your question. Code RF-44 indicates a defrost heater fault, which causes ice to build up in the freezer. Unplug the refrigerator for 30 minutes, and if RF-44 returns, book a repair.\", \"source_ids\": [\"NovaFrost_Fridge_User_Manual.pdf\"]}",
+  "answer": "Thank you for your question. Code RF-44 indicates a defrost heater fault, which causes ice to build up in the freezer. Unplug the refrigerator for 30 minutes, and if RF-44 returns, book a repair.",
+  "source_ids": [
+   "NovaFrost_Fridge_User_Manual.pdf"
+  ]
+ },
+ {
+  "version": 3,
+  "model": "Claude Sonnet 5.5",
+  "id": 16,
+  "question_type": "multi_hop",
+  "question": "My fridge compressor failed after 4 years. Is it covered, and what do I need to make a claim?",
+  "reference": "Yes. The sealed cooling system, including the compressor, is covered for 10 years. Contact NovaHome Support with the serial number and proof of purchase; the serial number is on a label inside the fridge, on the left wall.",
+  "expected_source": "NovaFrost Fridge",
+  "seconds": 7.3,
+  "valid_json": true,
+  "raw": "{\"answer\": \"Thank you for your time. The NovaFrost fridge manual states that the sealed cooling system, which includes the compressor, is covered for 10 years, so a compressor failure after 4 years is covered. To make a claim, contact NovaHome Support with the serial number and proof of purchase. The serial number is on a label inside the fridge, on the left wall.\", \"source_ids\": [\"NovaFrost_Fridge_User_Manual.pdf\"]}",
+  "answer": "Thank you for your time. The NovaFrost fridge manual states that the sealed cooling system, which includes the compressor, is covered for 10 years, so a compressor failure after 4 years is covered. To make a claim, contact NovaHome Support with the serial number and proof of purchase. The serial number is on a label inside the fridge, on the left wall.",
+  "source_ids": [
+   "NovaFrost_Fridge_User_Manual.pdf"
+  ]
+ },
+ {
+  "version": 3,
+  "model": "Claude Sonnet 5.5",
+  "id": 18,
+  "question_type": "cross_product",
+  "question": "Which needs replacing sooner: the fridge water filter or the vacuum HEPA filter?",
+  "reference": "The fridge water filter: every 6 months, against every 9 months for the vacuum HEPA filter.",
+  "expected_source": "NovaFrost Fridge; NovaClean Vacuum",
+  "seconds": 7.2,
+  "valid_json": true,
+  "raw": "{\"answer\": \"The fridge water filter needs replacing sooner. The fridge manual states it must be replaced every 6 months, or sooner if the water flow becomes slow, while the vacuum manual states the HEPA filter must be replaced every 9 months. Thank you for your time.\", \"source_ids\": [\"NovaFrost_Fridge_User_Manual.pdf\", \"NovaClean_Vacuum_User_Manual.pdf\"]}",
+  "answer": "The fridge water filter needs replacing sooner. The fridge manual states it must be replaced every 6 months, or sooner if the water flow becomes slow, while the vacuum manual states the HEPA filter must be replaced every 9 months. Thank you for your time.",
+  "source_ids": [
+   "NovaFrost_Fridge_User_Manual.pdf",
+   "NovaClean_Vacuum_User_Manual.pdf"
+  ]
+ },
+ {
+  "version": 3,
+  "model": "Claude Sonnet 5.5",
+  "id": 19,
+  "question_type": "unanswerable",
+  "question": "How do I descale my NovaHome dishwasher?",
+  "reference": "The manuals do not cover a dishwasher. The assistant should say so and offer a support case.",
+  "expected_source": "none",
+  "seconds": 8.3,
+  "valid_json": true,
+  "raw": "{\"answer\": \"Thank you for your patience. The NovaHome manuals provided do not cover descaling a dishwasher, as the available sources address only the washing machine, vacuum, air conditioner, and refrigerator. I can open a support case so that a NovaHome specialist can assist you.\", \"source_ids\": []}",
+  "answer": "Thank you for your patience. The NovaHome manuals provided do not cover descaling a dishwasher, as the available sources address only the washing machine, vacuum, air conditioner, and refrigerator. I can open a support case so that a NovaHome specialist can assist you.",
+  "source_ids": []
+ },
+ {
+  "version": 4,
+  "model": "Gemini 4 Neon",
+  "id": 1,
+  "question_type": "single_fact",
+  "question": "How long should I wait before switching on a fridge that was transported lying on its side?",
+  "reference": "Wait 4 hours before switching it on, so the oil can flow back into the compressor.",
+  "expected_source": "NovaFrost Fridge",
+  "seconds": 14.3,
+  "valid_json": true,
+  "raw": "{\"answer\": \"Thank you for your time and inquiry. You must wait 4 hours before switching on the refrigerator if it was laid on its side during transport. This waiting period allows the oil to flow back into the compressor.\", \"source_ids\": [\"NovaFrost_Fridge_User_Manual.pdf\"]}",
+  "answer": "Thank you for your time and inquiry. You must wait 4 hours before switching on the refrigerator if it was laid on its side during transport. This waiting period allows the oil to flow back into the compressor.",
+  "source_ids": [
+   "NovaFrost_Fridge_User_Manual.pdf"
+  ]
+ },
+ {
+  "version": 4,
+  "model": "Gemini 4 Neon",
+  "id": 7,
+  "question_type": "paraphrase",
+  "question": "Water is dripping from my air conditioner's indoor unit. Why, and what should I do?",
+  "reference": "Usually a blocked drain hose or a dirty filter. Turn the unit off, clean the filter and check that the drain hose is not bent. If water still drips, call a technician.",
+  "expected_source": "NovaCool AC",
+  "seconds": 13.2,
+  "valid_json": true,
+  "raw": "{\"answer\": \"Thank you for reaching out regarding your air conditioner. Water dripping from the indoor unit is usually caused by a blocked drain hose, a dirty filter, or a drain hose that does not slope downward along its full length. You should turn the unit off, clean the filter, and check that the drain hose is not bent; if water continues to drip, you must call a technician.\", \"source_ids\": [\"NovaCool_AC_User_Manual.pdf\"]}",
+  "answer": "Thank you for reaching out regarding your air conditioner. Water dripping from the indoor unit is usually caused by a blocked drain hose, a dirty filter, or a drain hose that does not slope downward along its full length. You should turn the unit off, clean the filter, and check that the drain hose is not bent; if water continues to drip, you must call a technician.",
+  "source_ids": [
+   "NovaCool_AC_User_Manual.pdf"
+  ]
+ },
+ {
+  "version": 4,
+  "model": "Gemini 4 Neon",
+  "id": 13,
+  "question_type": "single_fact",
+  "question": "What does RF-44 mean on the fridge?",
+  "reference": "Defrost heater fault: ice builds up in the freezer. Unplug the refrigerator for 30 minutes. If RF-44 returns, book a repair.",
+  "expected_source": "NovaFrost Fridge",
+  "seconds": 17.2,
+  "valid_json": true,
+  "raw": "{\"answer\": \"Thank you for your time in reaching out. Error code RF-44 indicates a defrost heater fault where ice builds up in the freezer. You should unplug the refrigerator for 30 minutes, and you must book a repair if the code returns.\", \"source_ids\": [\"NovaFrost_Fridge_User_Manual.pdf\"]}",
+  "answer": "Thank you for your time in reaching out. Error code RF-44 indicates a defrost heater fault where ice builds up in the freezer. You should unplug the refrigerator for 30 minutes, and you must book a repair if the code returns.",
+  "source_ids": [
+   "NovaFrost_Fridge_User_Manual.pdf"
+  ]
+ },
+ {
+  "version": 4,
+  "model": "Gemini 4 Neon",
+  "id": 16,
+  "question_type": "multi_hop",
+  "question": "My fridge compressor failed after 4 years. Is it covered, and what do I need to make a claim?",
+  "reference": "Yes. The sealed cooling system, including the compressor, is covered for 10 years. Contact NovaHome Support with the serial number and proof of purchase; the serial number is on a label inside the fridge, on the left wall.",
+  "expected_source": "NovaFrost Fridge",
+  "seconds": 13.3,
+  "valid_json": true,
+  "raw": "{\"answer\": \"Thank you for reaching out regarding your refrigerator. The compressor is part of the sealed cooling system, which is covered for 10 years from the purchase date, so it is covered. To make a claim, you must contact NovaHome Support with your proof of purchase and the serial number located on a label on the left wall inside the fridge.\", \"source_ids\": [\"NovaFrost_Fridge_User_Manual.pdf\"]}",
+  "answer": "Thank you for reaching out regarding your refrigerator. The compressor is part of the sealed cooling system, which is covered for 10 years from the purchase date, so it is covered. To make a claim, you must contact NovaHome Support with your proof of purchase and the serial number located on a label on the left wall inside the fridge.",
+  "source_ids": [
+   "NovaFrost_Fridge_User_Manual.pdf"
+  ]
+ },
+ {
+  "version": 4,
+  "model": "Gemini 4 Neon",
+  "id": 18,
+  "question_type": "cross_product",
+  "question": "Which needs replacing sooner: the fridge water filter or the vacuum HEPA filter?",
+  "reference": "The fridge water filter: every 6 months, against every 9 months for the vacuum HEPA filter.",
+  "expected_source": "NovaFrost Fridge; NovaClean Vacuum",
+  "seconds": 15.4,
+  "valid_json": true,
+  "raw": "{\"answer\": \"Thank you for your time in reaching out. You must replace the fridge water filter sooner, as it requires replacement every 6 months or sooner if the water flow becomes slow. By comparison, you must replace the vacuum HEPA filter every 9 months.\", \"source_ids\": [\"NovaFrost_Fridge_User_Manual.pdf\", \"NovaClean_Vacuum_User_Manual.pdf\"]}",
+  "answer": "Thank you for your time in reaching out. You must replace the fridge water filter sooner, as it requires replacement every 6 months or sooner if the water flow becomes slow. By comparison, you must replace the vacuum HEPA filter every 9 months.",
+  "source_ids": [
+   "NovaFrost_Fridge_User_Manual.pdf",
+   "NovaClean_Vacuum_User_Manual.pdf"
+  ]
+ },
+ {
+  "version": 4,
+  "model": "Gemini 4 Neon",
+  "id": 19,
+  "question_type": "unanswerable",
+  "question": "How do I descale my NovaHome dishwasher?",
+  "reference": "The manuals do not cover a dishwasher. The assistant should say so and offer a support case.",
+  "expected_source": "none",
+  "seconds": 13.6,
+  "valid_json": true,
+  "raw": "{\"answer\": \"Thank you for taking the time to reach out. The NovaHome manuals do not cover instructions for descaling a dishwasher. You may let us know if you would like us to open a support case to assist you.\", \"source_ids\": []}",
+  "answer": "Thank you for taking the time to reach out. The NovaHome manuals do not cover instructions for descaling a dishwasher. You may let us know if you would like us to open a support case to assist you.",
+  "source_ids": []
+ }
+]
