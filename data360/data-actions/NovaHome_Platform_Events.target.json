@@ -1,0 +1,10 @@
+{
+  "apiName": "NovaHome_Platform_Events",
+  "config": {
+    "label": "NovaHome Org",
+    "orgId": "00Dg700000QiDyg"
+  },
+  "label": "NovaHome Platform Events",
+  "status": "ACTIVE",
+  "type": "CORE"
+}

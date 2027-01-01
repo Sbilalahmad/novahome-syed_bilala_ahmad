@@ -1,0 +1,420 @@
+{
+  "dataspaceName": "default",
+  "description": "",
+  "developerName": "Customer_360_Graph",
+  "dgObject": {
+    "dataGraphSourceDevName": "Customer_360_Graph_Individual",
+    "developerName": "ssot__Individual__dlm",
+    "fields": [
+      {
+        "dataGraphFieldDevName": "Customer_360_Graph_Individual_FirstName",
+        "dataType": "STRING",
+        "developerName": "ssot__FirstName__c",
+        "isProjected": "true",
+        "keyCol": "false",
+        "keyQualifierName": "",
+        "length": "1",
+        "lookupCol": "false",
+        "usageTag": "NONE"
+      },
+      {
+        "dataGraphFieldDevName": "Customer_360_Graph_Individual_Id",
+        "dataType": "STRING",
+        "developerName": "ssot__Id__c",
+        "isProjected": "true",
+        "keyCol": "true",
+        "keyQualifierName": "KQ_Id__c",
+        "length": "1",
+        "lookupCol": "false",
+        "usageTag": "NONE"
+      },
+      {
+        "dataGraphFieldDevName": "Customer_360_Graph_Individual_KQ_Id",
+        "dataType": "STRING",
+        "developerName": "KQ_Id__c",
+        "isProjected": "true",
+        "keyCol": "false",
+        "keyQualifierName": "",
+        "length": "1",
+        "lookupCol": "false",
+        "usageTag": "KEY_QUALIFIER"
+      },
+      {
+        "dataGraphFieldDevName": "ZPBBRnWk",
+        "dataType": "STRING",
+        "developerName": "KQ_PartyId__c",
+        "isProjected": "true",
+        "keyCol": "false",
+        "keyQualifierName": "",
+        "length": "1",
+        "lookupCol": "false",
+        "usageTag": "KEY_QUALIFIER"
+      },
+      {
+        "dataGraphFieldDevName": "Customer_360_Graph_Individual_LastName",
+        "dataType": "STRING",
+        "developerName": "ssot__LastName__c",
+        "isProjected": "true",
+        "keyCol": "false",
+        "keyQualifierName": "",
+        "length": "1",
+        "lookupCol": "false",
+        "usageTag": "NONE"
+      },
+      {
+        "dataGraphFieldDevName": "Customer_360_Graph_Individual_PartyId",
+        "dataType": "STRING",
+        "developerName": "ssot__PartyId__c",
+        "isProjected": "true",
+        "keyCol": "false",
+        "keyQualifierName": "KQ_PartyId__c",
+        "length": "1",
+        "lookupCol": "false",
+        "usageTag": "NONE"
+      }
+    ],
+    "filterCriteria": "",
+    "memberDmoName": "Dg_eoJi_9pFg70000002IthEAE_FRAGMENT__dlm",
+    "paths": [],
+    "recencyCriteria": [],
+    "relatedObjects": [
+      {
+        "dataGraphSourceDevName": "Customer_360_Graph_Case",
+        "developerName": "ssot__Case__dlm",
+        "fields": [
+          {
+            "dataGraphFieldDevName": "Customer_360_Graph_Case_Id",
+            "dataType": "STRING",
+            "developerName": "ssot__Id__c",
+            "isProjected": "true",
+            "keyCol": "true",
+            "keyQualifierName": "KQ_Id__c",
+            "length": "1",
+            "lookupCol": "false",
+            "usageTag": "NONE"
+          },
+          {
+            "dataGraphFieldDevName": "Customer_360_Graph_Case_CaseNumber",
+            "dataType": "STRING",
+            "developerName": "ssot__CaseNumber__c",
+            "isProjected": "true",
+            "keyCol": "false",
+            "keyQualifierName": "",
+            "length": "1",
+            "lookupCol": "false",
+            "usageTag": "NONE"
+          },
+          {
+            "dataGraphFieldDevName": "Customer_360_Graph_Case_CaseStatusId",
+            "dataType": "STRING",
+            "developerName": "ssot__CaseStatusId__c",
+            "isProjected": "true",
+            "keyCol": "false",
+            "keyQualifierName": "",
+            "length": "1",
+            "lookupCol": "false",
+            "usageTag": "NONE"
+          },
+          {
+            "dataGraphFieldDevName": "Customer_360_Graph_Case_IsClosed",
+            "dataType": "STRING",
+            "developerName": "ssot__IsClosed__c",
+            "isProjected": "true",
+            "keyCol": "false",
+            "keyQualifierName": "",
+            "length": "1",
+            "lookupCol": "false",
+            "usageTag": "NONE"
+          },
+          {
+            "dataGraphFieldDevName": "Customer_360_Graph_Case_CreatedDate",
+            "dataType": "DATE_TIME",
+            "developerName": "ssot__CreatedDate__c",
+            "isProjected": "true",
+            "keyCol": "false",
+            "keyQualifierName": "",
+            "length": "1",
+            "lookupCol": "false",
+            "usageTag": "NONE"
+          },
+          {
+            "dataGraphFieldDevName": "Customer_360_Graph_Case_IndividualId",
+            "dataType": "STRING",
+            "developerName": "ssot__IndividualId__c",
+            "isProjected": "true",
+            "keyCol": "false",
+            "keyQualifierName": "KQ_IndividualId__c",
+            "length": "1",
+            "lookupCol": "false",
+            "usageTag": "NONE"
+          },
+          {
+            "dataGraphFieldDevName": "Customer_360_Graph_Case_KQ_Id",
+            "dataType": "STRING",
+            "developerName": "KQ_Id__c",
+            "isProjected": "true",
+            "keyCol": "false",
+            "keyQualifierName": "",
+            "length": "1",
+            "lookupCol": "false",
+            "usageTag": "KEY_QUALIFIER"
+          },
+          {
+            "dataGraphFieldDevName": "Customer_360_Graph_Case_KQ_IndividualId",
+            "dataType": "STRING",
+            "developerName": "KQ_IndividualId__c",
+            "isProjected": "true",
+            "keyCol": "false",
+            "keyQualifierName": "",
+            "length": "1",
+            "lookupCol": "false",
+            "usageTag": "KEY_QUALIFIER"
+          },
+          {
+            "dataGraphFieldDevName": "Customer_360_Graph_Case_Subject",
+            "dataType": "STRING",
+            "developerName": "ssot__Subject__c",
+            "isProjected": "true",
+            "keyCol": "false",
+            "keyQualifierName": "",
+            "length": "1",
+            "lookupCol": "false",
+            "usageTag": "NONE"
+          }
+        ],
+        "filterCriteria": "",
+        "memberDmoName": "Dg_B0vv_9pFg70000002ItiEAE_FRAGMENT__dlm",
+        "paths": [
+          {
+            "cardinality": "OneToMany",
+            "fieldName": "ssot__IndividualId__c",
+            "parentFieldName": "ssot__Id__c"
+          }
+        ],
+        "recencyCriteria": [
+          {
+            "fieldName": "ssot__CreatedDate__c",
+            "value": "7",
+            "valueType": "time",
+            "valueUnit": "DAY"
+          },
+          {
+            "fieldName": "ssot__CreatedDate__c",
+            "value": "10",
+            "valueType": "record",
+            "valueUnit": "record"
+          }
+        ],
+        "relatedObjects": [],
+        "type": "Standard"
+      },
+      {
+        "dataGraphSourceDevName": "Customer_360_Graph_ContactPointEmail",
+        "developerName": "ssot__ContactPointEmail__dlm",
+        "fields": [
+          {
+            "dataGraphFieldDevName": "Customer_360_Graph_ContactPointEmail_Id",
+            "dataType": "STRING",
+            "developerName": "ssot__Id__c",
+            "isProjected": "true",
+            "keyCol": "true",
+            "keyQualifierName": "KQ_Id__c",
+            "length": "1",
+            "lookupCol": "false",
+            "usageTag": "NONE"
+          },
+          {
+            "dataGraphFieldDevName": "Customer_360_Graph_ContactPoin_EiblBWyr",
+            "dataType": "STRING",
+            "developerName": "ssot__EmailAddress__c",
+            "isProjected": "true",
+            "keyCol": "false",
+            "keyQualifierName": "",
+            "length": "1",
+            "lookupCol": "false",
+            "usageTag": "NONE"
+          },
+          {
+            "dataGraphFieldDevName": "Customer_360_Graph_ContactPoin_kNEhSOjw",
+            "dataType": "STRING",
+            "developerName": "KQ_Id__c",
+            "isProjected": "true",
+            "keyCol": "false",
+            "keyQualifierName": "",
+            "length": "1",
+            "lookupCol": "false",
+            "usageTag": "KEY_QUALIFIER"
+          },
+          {
+            "dataGraphFieldDevName": "Customer_360_Graph_ContactPoin_GqWyXPwp",
+            "dataType": "STRING",
+            "developerName": "KQ_PartyId__c",
+            "isProjected": "true",
+            "keyCol": "false",
+            "keyQualifierName": "",
+            "length": "1",
+            "lookupCol": "false",
+            "usageTag": "KEY_QUALIFIER"
+          },
+          {
+            "dataGraphFieldDevName": "Customer_360_Graph_ContactPoin_yONwEBVA",
+            "dataType": "STRING",
+            "developerName": "ssot__PartyId__c",
+            "isProjected": "true",
+            "keyCol": "false",
+            "keyQualifierName": "KQ_PartyId__c",
+            "length": "1",
+            "lookupCol": "false",
+            "usageTag": "NONE"
+          }
+        ],
+        "filterCriteria": "",
+        "memberDmoName": "Dg_V8u3_9pFg70000002ItjEAE_FRAGMENT__dlm",
+        "paths": [
+          {
+            "cardinality": "OneToMany",
+            "fieldName": "ssot__PartyId__c",
+            "parentFieldName": "ssot__Id__c"
+          }
+        ],
+        "recencyCriteria": [],
+        "relatedObjects": [],
+        "type": "Standard"
+      }
+    ],
+    "type": "Standard"
+  },
+  "extendedProperties": {},
+  "idDmoName": "Customer_360_Graph_1797441969568_ID__dlm",
+  "idsDmo": {
+    "developerName": "Customer_360_Graph_1797441969568_ID__dlm",
+    "fields": [
+      {
+        "capabilities": [
+          4
+        ],
+        "dataType": "STRING",
+        "developerName": "root__c"
+      },
+      {
+        "capabilities": [],
+        "dataType": "STRING",
+        "developerName": "InternalOrganization__c"
+      },
+      {
+        "capabilities": [],
+        "dataType": "STRING",
+        "developerName": "KQ_object_name__c"
+      },
+      {
+        "capabilities": [
+          2
+        ],
+        "dataType": "STRING",
+        "developerName": "object_key__c"
+      },
+      {
+        "capabilities": [],
+        "dataType": "STRING",
+        "developerName": "DataSourceObject__c"
+      },
+      {
+        "capabilities": [],
+        "dataType": "STRING",
+        "developerName": "cdp_sys_SourceVersion__c"
+      },
+      {
+        "capabilities": [],
+        "dataType": "STRING",
+        "developerName": "KQ_root__c"
+      },
+      {
+        "capabilities": [],
+        "dataType": "STRING",
+        "developerName": "DataSource__c"
+      },
+      {
+        "capabilities": [
+          1
+        ],
+        "dataType": "STRING",
+        "developerName": "object_name__c"
+      },
+      {
+        "capabilities": [
+          6
+        ],
+        "dataType": "STRING",
+        "developerName": "KQ_object_key__c"
+      }
+    ]
+  },
+  "primaryObjectName": "ssot__Individual__dlm",
+  "primaryObjectType": "Standard",
+  "status": "Ready",
+  "valuesDmo": {
+    "developerName": "Customer_360_Graph_1797441970226_VALUE__dlm",
+    "fields": [
+      {
+        "capabilities": [],
+        "dataType": "STRING",
+        "developerName": "DataSource__c"
+      },
+      {
+        "capabilities": [
+          3
+        ],
+        "dataType": "STRING",
+        "developerName": "json_blob__c"
+      },
+      {
+        "capabilities": [
+          2
+        ],
+        "dataType": "STRING",
+        "developerName": "KQ_Id__c"
+      },
+      {
+        "capabilities": [
+          4
+        ],
+        "dataType": "STRING",
+        "developerName": "version__c"
+      },
+      {
+        "capabilities": [],
+        "dataType": "STRING",
+        "developerName": "InternalOrganization__c"
+      },
+      {
+        "capabilities": [],
+        "dataType": "DATE_TIME",
+        "developerName": "last_engagement_time__c"
+      },
+      {
+        "capabilities": [],
+        "dataType": "STRING",
+        "developerName": "cdp_sys_SourceVersion__c"
+      },
+      {
+        "capabilities": [],
+        "dataType": "DATE_TIME",
+        "developerName": "last_refreshed_on__c"
+      },
+      {
+        "capabilities": [],
+        "dataType": "STRING",
+        "developerName": "DataSourceObject__c"
+      },
+      {
+        "capabilities": [
+          1
+        ],
+        "dataType": "STRING",
+        "developerName": "Id__c"
+      }
+    ]
+  },
+  "valuesDmoName": "Customer_360_Graph_1797441970226_VALUE__dlm",
+  "version": "0"
+}

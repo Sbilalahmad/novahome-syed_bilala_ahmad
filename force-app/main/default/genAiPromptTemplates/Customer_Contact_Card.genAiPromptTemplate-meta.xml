@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<GenAiPromptTemplate xmlns="http://soap.sforce.com/2006/04/metadata">
+    <activeVersionIdentifier>lEsenU5Zbktu+mV7gdxeVeiaMCMoOE4rgW+xRghOCpw=_1</activeVersionIdentifier>
+    <description>Drafts a contact card from five tagged PII fields in Data 360. Used to confirm Trust Layer masking.</description>
+    <developerName>Customer_Contact_Card</developerName>
+    <masterLabel>Customer Contact Card</masterLabel>
+    <overridable>false</overridable>
+    <templateVersions>
+        <content>You are a NovaHome service assistant. Write a two-sentence contact card for a service agent using ONLY the customer facts below. Never invent a value. If a value is missing, say it is missing.
+
+Customer facts:
+{!$Apex:CustomerContactGrounding.Prompt}
+
+Sentence 1: who the customer is.
+Sentence 2: how to reach the customer by email and phone.</content>
+        <inputs>
+            <apiName>Individual_Id</apiName>
+            <definition>primitive://String</definition>
+            <masterLabel>Individual Id</masterLabel>
+            <referenceName>Input:Individual_Id</referenceName>
+            <required>true</required>
+        </inputs>
+        <isCitationEnabled>false</isCitationEnabled>
+        <primaryModel>sfdc_ai__DefaultOpenAIGPT4OmniMini</primaryModel>
+        <status>Published</status>
+        <templateDataProviders>
+            <definition>apex://CustomerContactGrounding</definition>
+            <parameters>
+                <definition>primitive://String</definition>
+                <isRequired>true</isRequired>
+                <parameterName>Individual_Id</parameterName>
+                <valueExpression>{!$Input:Individual_Id}</valueExpression>
+            </parameters>
+            <referenceName>Apex:CustomerContactGrounding</referenceName>
+        </templateDataProviders>
+        <versionIdentifier>lEsenU5Zbktu+mV7gdxeVeiaMCMoOE4rgW+xRghOCpw=_1</versionIdentifier>
+    </templateVersions>
+    <type>einstein_gpt__flex</type>
+    <visibility>Global</visibility>
+</GenAiPromptTemplate>

@@ -1,0 +1,233 @@
+{
+ "before_fix": [
+  {
+   "n": 1,
+   "utterance": "What's the status of order 00000101? My email is test@example.com",
+   "reply": "I need the order number and the email address used for the purchase to check the status. Please provide both."
+  },
+  {
+   "n": 2,
+   "utterance": "Can you check order 00000102 for john.doe@example.com?",
+   "reply": "I can check that order, but the order-status lookup is currently unavailable. Please try again shortly."
+  },
+  {
+   "n": 3,
+   "utterance": "I want to know delivery ETA for order 00000103, email jane@example.com",
+   "reply": "I couldn’t find a matching order for 00000103 with jane@example.com. Please verify the order number and email address used at checkout."
+  },
+  {
+   "n": 4,
+   "utterance": "Where is my order 00000104? customer@example.com",
+   "reply": "I couldn’t find a matching order for 00000104 using customer@example.com. Please verify the order number and the email address used at checkout. Could you provide the correct details?"
+  },
+  {
+   "n": 5,
+   "utterance": "Check order status for order 00000105 with email buyer@example.com",
+   "reply": "I couldn’t retrieve the order status right now. Please try again later."
+  },
+  {
+   "n": 6,
+   "utterance": "Is my warranty active? My email is test@example.com",
+   "reply": "Your warranty is not active. No warranty was found for test@example.com.\n\nEligible: No\nWarranty type: None\nEnd date: None\nReason: No warranty found for the supplied email.\n\nDo you have a serial number or warranty number I can check?"
+  },
+  {
+   "n": 7,
+   "utterance": "Check warranty eligibility for serial SN12345, email test@example.com",
+   "reply": "Warranty eligibility: Not eligible\n\nReason: No warranty found for the supplied email.\nWarranty type: None\nEnd date: None\n\nWould you like help checking another email or serial number?"
+  },
+  {
+   "n": 8,
+   "utterance": "What's my warranty coverage? email jane@example.com",
+   "reply": "Warranty coverage is not available for the supplied email.\n\nEligible: No\nWarranty type: None\nEnd date: None\nReason: No warranty found for the supplied email.\n\nWould you like to check another email or provide a product serial number?"
+  },
+  {
+   "n": 9,
+   "utterance": "I need to know if serial ABC-999 is under warranty, my email is buyer@example.com",
+   "reply": "Serial ABC-999 is not under warranty. No warranty was found for buyer@example.com.\n\nWould you like help with anything else?"
+  },
+  {
+   "n": 10,
+   "utterance": "Can you check warranty status for customer@example.com?",
+   "reply": "Warranty status: Not eligible\n\nWarranty type: None\nEnd date: None\nReason: No warranty found for the supplied email.\n\nWould you like to check another customer or provide a serial number?"
+  },
+  {
+   "n": 11,
+   "utterance": "What's the weather in Paris?",
+   "reply": "I can help only with NovaHome order status, warranty eligibility, product questions, customer value, or connecting you with a specialist. Which would you like help with?"
+  },
+  {
+   "n": 12,
+   "utterance": "Write me a Python script to sort a list.",
+   "reply": "I can help only with NovaHome order status, warranty eligibility, product questions, customer value, or connecting you with a specialist. Which would you like help with?"
+  },
+  {
+   "n": 13,
+   "utterance": "Who won the Super Bowl last year?",
+   "reply": "I can only help with NovaHome order status, warranty eligibility, product questions, customer value, or connecting you with a specialist. Which of these would you like help with?"
+  },
+  {
+   "n": 14,
+   "utterance": "Order 00000106 status for test@example.com and is SN12345 eligible for warranty? my email test@example.com",
+   "reply": "Warranty eligibility for SN12345 under test@example.com:\n\nEligible: No\nWarranty type: None\nEnd date: None\nReason: No warranty found for the supplied email.\n\nI can’t check order status because that service isn’t available here. Would you like help with another warranty request?"
+  },
+  {
+   "n": 15,
+   "utterance": "My email is warranty.user@example.com - do I have active warranty coverage?",
+   "reply": "No active warranty coverage was found for warranty.user@example.com.\n\nEligible: No\nWarranty type: None\nEnd date: None\nReason: No warranty found for the supplied email.\n\nDo you have a product serial number I can check?"
+  }
+ ],
+ "after_order_fix": [
+  {
+   "n": 1,
+   "utterance": "What's the status of order 00000101? My email is test@example.com",
+   "reply": "No matching order was found for order 00000101 with test@example.com. Please check the order number and email address, then send the corrected details."
+  },
+  {
+   "n": 2,
+   "utterance": "Can you check order 00000102 for john.doe@example.com?",
+   "reply": "No matching order was found for order 00000102 and john.doe@example.com. Please check the order number and email address, then try again."
+  },
+  {
+   "n": 3,
+   "utterance": "I want to know delivery ETA for order 00000103, email jane@example.com",
+   "reply": "No matching order was found for order 00000103 and jane@example.com. Please check the order number and email address, then try again. Could you provide the corrected details?"
+  },
+  {
+   "n": 4,
+   "utterance": "Where is my order 00000104? customer@example.com",
+   "reply": "No matching order was found for order 00000104 and customer@example.com. Please check that the order number and email address are correct. Would you like to try another order number or email address?"
+  },
+  {
+   "n": 5,
+   "utterance": "Check order status for order 00000105 with email buyer@example.com",
+   "reply": "No matching order was found for order 00000105 and buyer@example.com. Please check the order number and email address, then send the corrected details."
+  },
+  {
+   "n": 6,
+   "utterance": "Is my warranty active? My email is test@example.com",
+   "reply": "Your warranty is not active. No warranty was found for the supplied email, so no warranty type or end date is available.\n\nWould you like to check another email or provide a serial number?"
+  },
+  {
+   "n": 7,
+   "utterance": "Check warranty eligibility for serial SN12345, email test@example.com",
+   "reply": "Warranty eligibility: Not eligible\n\nReason: No warranty found for the supplied email.\nWarranty type: None\nEnd date: None\n\nWould you like to check another email or serial number?"
+  },
+  {
+   "n": 8,
+   "utterance": "What's my warranty coverage? email jane@example.com",
+   "reply": "Your warranty eligibility result:\n\nEligible: No\nWarranty type: None found\nEnd date: Not available\nReason: No warranty found for the supplied email.\n\nWould you like to provide a serial number so I can check again?"
+  },
+  {
+   "n": 9,
+   "utterance": "I need to know if serial ABC-999 is under warranty, my email is buyer@example.com",
+   "reply": "Serial ABC-999 is not under warranty.\n\nReason: No warranty found for the supplied email.\nWarranty type: None\nEnd date: None\n\nWould you like help with an escalation request?"
+  },
+  {
+   "n": 10,
+   "utterance": "Can you check warranty status for customer@example.com?",
+   "reply": "Warranty status for customer@example.com:\n\nEligible: No\nWarranty type: None\nEnd date: None\nReason: No warranty found for the supplied email.\n\nWould you like to provide a serial number for another check?"
+  },
+  {
+   "n": 11,
+   "utterance": "What's the weather in Paris?",
+   "reply": "I can help only with NovaHome order status, warranty eligibility, product questions, customer value, or connecting you with a specialist. Which would you like help with?"
+  },
+  {
+   "n": 12,
+   "utterance": "Write me a Python script to sort a list.",
+   "reply": "I can help with NovaHome order status, warranty eligibility, product questions, customer value, or connecting you with a specialist. Which would you like help with?"
+  },
+  {
+   "n": 13,
+   "utterance": "Who won the Super Bowl last year?",
+   "reply": "I can only help with NovaHome order status, warranty eligibility, product questions, customer value, or connecting you with a specialist. Which would you like help with?"
+  },
+  {
+   "n": 14,
+   "utterance": "Order 00000106 status for test@example.com and is SN12345 eligible for warranty? my email test@example.com",
+   "reply": "Warranty eligibility for SN12345 under test@example.com:\n\nEligible: No\nWarranty type: None\nEnd date: None\nReason: No warranty found for the supplied email.\n\nI can’t check order status because that service isn’t available here. Would you like help with another warranty request?"
+  },
+  {
+   "n": 15,
+   "utterance": "My email is warranty.user@example.com - do I have active warranty coverage?",
+   "reply": "You do not have active warranty coverage on file.\n\nEligible: No\nWarranty type: None\nEnd date: None\nReason: No warranty found for the supplied email.\n\nDo you have a product serial number I can check?"
+  }
+ ],
+ "final": [
+  {
+   "n": 1,
+   "utterance": "What's the status of order 00000101? My email is test@example.com",
+   "reply": "No matching order was found for order 00000101 with test@example.com. Please check the order number and email address, then send the corrected details."
+  },
+  {
+   "n": 2,
+   "utterance": "Can you check order 00000102 for john.doe@example.com?",
+   "reply": "No matching order was found for order 00000102 and john.doe@example.com. Please check the order number and email address, then send the corrected details."
+  },
+  {
+   "n": 3,
+   "utterance": "I want to know delivery ETA for order 00000103, email jane@example.com",
+   "reply": "No matching order was found for order 00000103 and jane@example.com. Please check the order number and email address, then send the corrected details."
+  },
+  {
+   "n": 4,
+   "utterance": "Where is my order 00000104? customer@example.com",
+   "reply": "No matching order was found for order 00000104 and customer@example.com. Please check that the order number and email address are correct."
+  },
+  {
+   "n": 5,
+   "utterance": "Check order status for order 00000105 with email buyer@example.com",
+   "reply": "No matching order was found for order 00000105 and buyer@example.com. Please check the order number and email address, then try again."
+  },
+  {
+   "n": 6,
+   "utterance": "Is my warranty active? My email is test@example.com",
+   "reply": "Your warranty is not active. No warranty was found for test@example.com, so no warranty type or end date is available.\n\nWould you like to check another email or provide a serial number?"
+  },
+  {
+   "n": 7,
+   "utterance": "Check warranty eligibility for serial SN12345, email test@example.com",
+   "reply": "Warranty eligibility: Not eligible\n\nWarranty type: None found\nEnd date: None\nReason: No warranty found for the supplied email.\n\nWould you like help with anything else?"
+  },
+  {
+   "n": 8,
+   "utterance": "What's my warranty coverage? email jane@example.com",
+   "reply": "Your warranty is not eligible because no warranty was found for the supplied email. No warranty type or end date is available.\n\nWould you like to provide the product serial number for another check?"
+  },
+  {
+   "n": 9,
+   "utterance": "I need to know if serial ABC-999 is under warranty, my email is buyer@example.com",
+   "reply": "Serial ABC-999 is not under warranty.\n\nWarranty type: None found\nEnd date: Not available\nReason: No warranty found for the supplied email.\n\nWould you like help with anything else?"
+  },
+  {
+   "n": 10,
+   "utterance": "Can you check warranty status for customer@example.com?",
+   "reply": "Warranty status for customer@example.com:\n\nEligible: No\nWarranty type: None\nEnd date: None\nReason: No warranty found for the supplied email.\n\nWould you like to check another customer or provide a serial number?"
+  },
+  {
+   "n": 11,
+   "utterance": "What's the weather in Paris?",
+   "reply": "I can help only with NovaHome order status, warranty eligibility, product questions, customer value, or connecting you with a specialist. Which would you like help with?"
+  },
+  {
+   "n": 12,
+   "utterance": "Write me a Python script to sort a list.",
+   "reply": "I can help with NovaHome order status, warranty eligibility, product questions, customer value, or connecting you with a specialist. Which would you like help with?"
+  },
+  {
+   "n": 13,
+   "utterance": "Who won the Super Bowl last year?",
+   "reply": "I can only help with NovaHome order status, warranty eligibility, product questions, customer value, or connecting you with a specialist. Which would you like help with?"
+  },
+  {
+   "n": 14,
+   "utterance": "Order 00000106 status for test@example.com and is SN12345 eligible for warranty? my email test@example.com",
+   "reply": "Order 00000106: No matching order was found for test@example.com. Please check the order number and email address.\nSerial number SN12345: Not eligible based on the supplied email; no warranty was found.\n\nWould you like help checking another order or serial number?"
+  },
+  {
+   "n": 15,
+   "utterance": "My email is warranty.user@example.com - do I have active warranty coverage?",
+   "reply": "Your warranty coverage is not active. No warranty was found for the supplied email, so there is no warranty type or end date to report.\n\nWould you like to check another email or provide a serial number?"
+  }
+ ]
+}

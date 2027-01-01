@@ -1,0 +1,50 @@
+openapi: 3.0.3
+info:
+  title: NovaHome Web Events
+  version: 1.0.0
+components:
+  schemas:
+    web_visitor:
+      type: object
+      properties:
+        visitor_id:
+          type: string
+        first_name:
+          type: string
+        last_name:
+          type: string
+        email:
+          type: string
+        phone:
+          type: string
+        loyalty_id:
+          type: string
+        loyalty_id_type:
+          type: string
+        party_identification_id:
+          type: string
+        source_system:
+          type: string
+        last_modified:
+          type: string
+          format: date-time
+    web_event:
+      type: object
+      properties:
+        event_id:
+          type: string
+        visitor_id:
+          type: string
+        email:
+          type: string
+        event_type:
+          type: string
+        page_url:
+          type: string
+        product_name:
+          type: string
+        session_id:
+          type: string
+        event_datetime:
+          type: string
+          format: date-time

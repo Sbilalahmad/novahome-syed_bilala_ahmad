@@ -1,0 +1,302 @@
+[
+  {
+    "event_id": "EV-0001",
+    "visitor_id": "WV-0001",
+    "email": "ALICE@Example.com",
+    "event_type": "product_view",
+    "page_url": "https://www.novahome.example/p/smart-refrigerator",
+    "product_name": "NovaHome Smart Refrigerator",
+    "session_id": "S-0001-1",
+    "event_datetime": "2026-12-18T12:00:00.000Z"
+  },
+  {
+    "event_id": "EV-0002",
+    "visitor_id": "WV-0002",
+    "email": "Bob@example.com",
+    "event_type": "add_to_cart",
+    "page_url": "https://www.novahome.example/cart",
+    "product_name": "NovaHome Robot Vacuum",
+    "session_id": "S-0002-1",
+    "event_datetime": "2026-12-18T15:42:00.000Z"
+  },
+  {
+    "event_id": "EV-0003",
+    "visitor_id": "WV-0003",
+    "email": "carly@EXAMPLE.com",
+    "event_type": "product_view",
+    "page_url": "https://www.novahome.example/p/extended-warranty",
+    "product_name": "NovaHome Extended Warranty (3yr)",
+    "session_id": "S-0003-1",
+    "event_datetime": "2026-12-18T18:19:00.000Z"
+  },
+  {
+    "event_id": "EV-0004",
+    "visitor_id": "WV-0004",
+    "email": "Dave@Example.COM",
+    "event_type": "page_view",
+    "page_url": "https://www.novahome.example/",
+    "product_name": "NovaHome Front-Load Washer",
+    "session_id": "S-0004-1",
+    "event_datetime": "2026-12-18T21:19:00.000Z"
+  },
+  {
+    "event_id": "EV-0005",
+    "visitor_id": "WV-0005",
+    "email": "amber.iyer@example.net",
+    "event_type": "product_view",
+    "page_url": "https://www.novahome.example/p/smart-refrigerator",
+    "product_name": "NovaHome Smart Refrigerator",
+    "session_id": "S-0005-1",
+    "event_datetime": "2026-12-19T00:07:00.000Z"
+  },
+  {
+    "event_id": "EV-0006",
+    "visitor_id": "WV-0006",
+    "email": "brad.k@example.net",
+    "event_type": "add_to_cart",
+    "page_url": "https://www.novahome.example/cart",
+    "product_name": "NovaHome Smart Oven",
+    "session_id": "S-0006-1",
+    "event_datetime": "2026-12-19T03:00:00.000Z"
+  },
+  {
+    "event_id": "EV-0007",
+    "visitor_id": "WV-0007",
+    "email": "derek.das@example.net",
+    "event_type": "page_view",
+    "page_url": "https://www.novahome.example/",
+    "product_name": "NovaHome Smart Refrigerator",
+    "session_id": "S-0007-1",
+    "event_datetime": "2026-12-19T06:42:00.000Z"
+  },
+  {
+    "event_id": "EV-0008",
+    "visitor_id": "WV-0008",
+    "email": "nina.work@example.org",
+    "event_type": "product_view",
+    "page_url": "https://www.novahome.example/p/smart-refrigerator",
+    "product_name": "NovaHome Smart Refrigerator",
+    "session_id": "S-0008-1",
+    "event_datetime": "2026-12-19T09:42:00.000Z"
+  },
+  {
+    "event_id": "EV-0009",
+    "visitor_id": "WV-0009",
+    "email": "omar.s@example.org",
+    "event_type": "product_view",
+    "page_url": "https://www.novahome.example/p/smart-refrigerator",
+    "product_name": "NovaHome Smart Refrigerator",
+    "session_id": "S-0009-1",
+    "event_datetime": "2026-12-19T12:07:00.000Z"
+  },
+  {
+    "event_id": "EV-0010",
+    "visitor_id": "WV-0010",
+    "email": "priya.n@example.org",
+    "event_type": "page_view",
+    "page_url": "https://www.novahome.example/",
+    "product_name": "NovaHome Extended Warranty (3yr)",
+    "session_id": "S-0010-1",
+    "event_datetime": "2026-12-19T15:19:00.000Z"
+  },
+  {
+    "event_id": "EV-0011",
+    "visitor_id": "WV-0011",
+    "email": "nina.rao@example.org",
+    "event_type": "checkout",
+    "page_url": "https://www.novahome.example/checkout",
+    "product_name": "NovaHome Front-Load Washer",
+    "session_id": "S-0011-1",
+    "event_datetime": "2026-12-19T18:07:00.000Z"
+  },
+  {
+    "event_id": "EV-0012",
+    "visitor_id": "WV-0012",
+    "email": "omar.sheikh@example.org",
+    "event_type": "checkout",
+    "page_url": "https://www.novahome.example/checkout",
+    "product_name": "NovaHome Robot Vacuum",
+    "session_id": "S-0012-1",
+    "event_datetime": "2026-12-19T21:19:00.000Z"
+  },
+  {
+    "event_id": "EV-0013",
+    "visitor_id": "WV-0013",
+    "email": "priya.nair@example.org",
+    "event_type": "add_to_cart",
+    "page_url": "https://www.novahome.example/cart",
+    "product_name": "NovaHome Robot Vacuum",
+    "session_id": "S-0013-1",
+    "event_datetime": "2026-12-20T00:19:00.000Z"
+  },
+  {
+    "event_id": "EV-0014",
+    "visitor_id": "WV-0014",
+    "email": "rohan.mehta@example.org",
+    "event_type": "add_to_cart",
+    "page_url": "https://www.novahome.example/cart",
+    "product_name": "NovaHome Smart Refrigerator",
+    "session_id": "S-0014-1",
+    "event_datetime": "2026-12-20T03:42:00.000Z"
+  },
+  {
+    "event_id": "EV-0015",
+    "visitor_id": "WV-0015",
+    "email": "sana.ali@example.org",
+    "event_type": "page_view",
+    "page_url": "https://www.novahome.example/",
+    "product_name": "NovaHome Smart Oven",
+    "session_id": "S-0015-1",
+    "event_datetime": "2026-12-20T06:42:00.000Z"
+  },
+  {
+    "event_id": "EV-0016",
+    "visitor_id": "WV-0016",
+    "email": "tariq.hussain@example.org",
+    "event_type": "checkout",
+    "page_url": "https://www.novahome.example/checkout",
+    "product_name": "NovaHome Front-Load Washer",
+    "session_id": "S-0016-1",
+    "event_datetime": "2026-12-20T09:07:00.000Z"
+  },
+  {
+    "event_id": "EV-0017",
+    "visitor_id": "WV-0017",
+    "email": "uma.joshi@example.org",
+    "event_type": "page_view",
+    "page_url": "https://www.novahome.example/",
+    "product_name": "NovaHome Extended Warranty (3yr)",
+    "session_id": "S-0017-1",
+    "event_datetime": "2026-12-20T12:19:00.000Z"
+  },
+  {
+    "event_id": "EV-0018",
+    "visitor_id": "WV-0018",
+    "email": "vikram.singh@example.org",
+    "event_type": "checkout",
+    "page_url": "https://www.novahome.example/checkout",
+    "product_name": "NovaHome Extended Warranty (3yr)",
+    "session_id": "S-0018-1",
+    "event_datetime": "2026-12-20T15:07:00.000Z"
+  },
+  {
+    "event_id": "EV-0019",
+    "visitor_id": "WV-0019",
+    "email": "wafa.qureshi@example.org",
+    "event_type": "add_to_cart",
+    "page_url": "https://www.novahome.example/cart",
+    "product_name": "NovaHome Smart Refrigerator",
+    "session_id": "S-0019-1",
+    "event_datetime": "2026-12-20T18:00:00.000Z"
+  },
+  {
+    "event_id": "EV-0020",
+    "visitor_id": "WV-0020",
+    "email": "yusuf.malik@example.org",
+    "event_type": "page_view",
+    "page_url": "https://www.novahome.example/",
+    "product_name": "NovaHome Smart Oven",
+    "session_id": "S-0020-1",
+    "event_datetime": "2026-12-20T21:00:00.000Z"
+  },
+  {
+    "event_id": "EV-0021",
+    "visitor_id": "WV-0001",
+    "email": "ALICE@Example.com",
+    "event_type": "add_to_cart",
+    "page_url": "https://www.novahome.example/cart",
+    "product_name": "NovaHome Robot Vacuum",
+    "session_id": "S-0001-2",
+    "event_datetime": "2026-12-21T00:19:00.000Z"
+  },
+  {
+    "event_id": "EV-0022",
+    "visitor_id": "WV-0002",
+    "email": "Bob@example.com",
+    "event_type": "add_to_cart",
+    "page_url": "https://www.novahome.example/cart",
+    "product_name": "NovaHome Robot Vacuum",
+    "session_id": "S-0002-2",
+    "event_datetime": "2026-12-21T03:00:00.000Z"
+  },
+  {
+    "event_id": "EV-0023",
+    "visitor_id": "WV-0003",
+    "email": "carly@EXAMPLE.com",
+    "event_type": "product_view",
+    "page_url": "https://www.novahome.example/p/robot-vacuum",
+    "product_name": "NovaHome Robot Vacuum",
+    "session_id": "S-0003-2",
+    "event_datetime": "2026-12-21T06:19:00.000Z"
+  },
+  {
+    "event_id": "EV-0024",
+    "visitor_id": "WV-0004",
+    "email": "Dave@Example.COM",
+    "event_type": "product_view",
+    "page_url": "https://www.novahome.example/p/extended-warranty",
+    "product_name": "NovaHome Extended Warranty (3yr)",
+    "session_id": "S-0004-2",
+    "event_datetime": "2026-12-21T09:07:00.000Z"
+  },
+  {
+    "event_id": "EV-0025",
+    "visitor_id": "WV-0005",
+    "email": "amber.iyer@example.net",
+    "event_type": "product_view",
+    "page_url": "https://www.novahome.example/p/front-load-washer",
+    "product_name": "NovaHome Front-Load Washer",
+    "session_id": "S-0005-2",
+    "event_datetime": "2026-12-21T12:00:00.000Z"
+  },
+  {
+    "event_id": "EV-0026",
+    "visitor_id": "WV-0006",
+    "email": "brad.k@example.net",
+    "event_type": "add_to_cart",
+    "page_url": "https://www.novahome.example/cart",
+    "product_name": "NovaHome Smart Refrigerator",
+    "session_id": "S-0006-2",
+    "event_datetime": "2026-12-21T15:42:00.000Z"
+  },
+  {
+    "event_id": "EV-0027",
+    "visitor_id": "WV-0007",
+    "email": "derek.das@example.net",
+    "event_type": "page_view",
+    "page_url": "https://www.novahome.example/",
+    "product_name": "NovaHome Robot Vacuum",
+    "session_id": "S-0007-2",
+    "event_datetime": "2026-12-21T18:07:00.000Z"
+  },
+  {
+    "event_id": "EV-0028",
+    "visitor_id": "WV-0008",
+    "email": "nina.work@example.org",
+    "event_type": "checkout",
+    "page_url": "https://www.novahome.example/checkout",
+    "product_name": "NovaHome Extended Warranty (3yr)",
+    "session_id": "S-0008-2",
+    "event_datetime": "2026-12-21T21:00:00.000Z"
+  },
+  {
+    "event_id": "EV-0029",
+    "visitor_id": "WV-0009",
+    "email": "omar.s@example.org",
+    "event_type": "product_view",
+    "page_url": "https://www.novahome.example/p/front-load-washer",
+    "product_name": "NovaHome Front-Load Washer",
+    "session_id": "S-0009-2",
+    "event_datetime": "2026-12-22T00:42:00.000Z"
+  },
+  {
+    "event_id": "EV-0030",
+    "visitor_id": "WV-0010",
+    "email": "priya.n@example.org",
+    "event_type": "page_view",
+    "page_url": "https://www.novahome.example/",
+    "product_name": "NovaHome Smart Refrigerator",
+    "session_id": "S-0010-2",
+    "event_datetime": "2026-12-22T03:42:00.000Z"
+  }
+]

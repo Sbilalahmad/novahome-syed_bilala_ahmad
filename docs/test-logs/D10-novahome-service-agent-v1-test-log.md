@@ -16,10 +16,12 @@
 | Metric | Value |
 |---|---:|
 | Total utterances | 15 |
-| Pass | 13 |
-| Fail | 2 |
-| Score | **13/15 (86.7%)** |
+| Pass | 9 |
+| Fail | 6 |
+| Score | **9/15 (60%)** |
 | Target | ≥12/15 |
+
+> Corrected on 1 Jan 2027: this summary first said 13 pass and 2 fail, but the table below has 6 failed warranty utterances. The target was not met on 1 Dec 2026. The warranty gap was fixed later; the same 15 utterances scored 15/15 on 1 Jan 2027 (see `docs/test-logs/D36-template-agent-review.md`).
 
 ## Utterance Log
 

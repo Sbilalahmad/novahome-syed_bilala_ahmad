@@ -11,6 +11,9 @@ config:
     description: "Answers NovaHome warranty, loyalty points, and shipment status questions."
     agent_type: "AgentforceServiceAgent"
 
+model_config:
+    model: "model://sfdc_ai__DefaultGPT56Luna"
+
 variables:
     EndUserId: linked string
         source: @MessagingSession.MessagingEndUserId
@@ -39,8 +42,9 @@ start_agent agent_router:
     reasoning:
         instructions: |
             You are a router. Do not answer the question yourself. Pick the tool that best matches the request:
-            warranty expiry, coverage, eligibility, or status -> to_warranty
-            loyalty points, tier, or membership -> to_loyalty
+            policy questions, even when they say "my": how long warranties last, what is covered, when loyalty points expire, how points are earned, returns, delivery times and costs, repair visits -> to_faq
+            looking up a customer's own warranty record, expiry date, eligibility, or status -> to_warranty
+            looking up a customer's own loyalty points balance, tier, or membership status -> to_loyalty
             shipment, order number, order status, or delivery status -> to_shipment
             general policy questions about warranties, loyalty, or shipping -> to_faq
             complaints, account changes, or a request for a human -> to_escalation
@@ -202,10 +206,26 @@ subagent faq:
 
     reasoning:
         instructions: |
-            Answer general policy questions only, using widely known NovaHome policy facts.
-            Never invent specific dates, points balances, tracking details, or customer records.
+            Use search_faqs to retrieve relevant content from the NovaHome FAQs library before answering.
+            Base your answer on the retrieved content. Do not invent specific dates, points balances, tracking details, or customer records.
             If the question needs a customer record, tell the customer you can look it up and ask for their email address or tracking number.
-            If you are unsure, offer to create a support case.
+            If the FAQs do not contain a relevant answer, say so and offer to create a support case.
+        actions:
+            search_faqs: @actions.SearchFAQs
+                description: "Search the NovaHome FAQs data library for relevant policy information"
+                with searchText = ...
+    actions:
+        SearchFAQs:
+            description: "NovaHome FAQs lib"
+            label: "Get Information from NovaHome_FAQs"
+            require_user_confirmation: False
+            include_in_progress_indicator: True
+            source: "Knowledge_NovaHome_FAQs"
+            target: "retriever://KA_NovaHome_FAQs_1Cx_Dyg7e731c73"
+            inputs:
+                searchText: string
+                    description: "The customer's question, used to search the FAQ articles"
+                    is_required: True
 
 subagent escalation:
     label: "Escalation"

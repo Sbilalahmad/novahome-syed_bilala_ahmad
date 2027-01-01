@@ -1,0 +1,206 @@
+[
+ {
+  "n": 1,
+  "email": "tom@example.com",
+  "question": "My fridge shows RF-21. What should I do, and is it still under warranty?",
+  "gpt_5_6_luna": {
+   "seconds": 11.7,
+   "output": {
+    "answer_found": true,
+    "manual_used": "NovaFrost Fridge User Manual",
+    "manual_matches_customer_product": true,
+    "steps": [
+     "Check the food in both compartments and discard anything that has thawed.",
+     "Press ALARM for 3 seconds to clear the code."
+    ],
+    "warranty": {
+     "product": "NovaHome Smart Refrigerator",
+     "status": "active",
+     "end_date": "2026-12-28"
+    },
+    "reply": "RF-21 means the power was cut for more than 2 hours. Check both compartments and discard anything that has thawed, then press ALARM for 3 seconds to clear the code. Your NovaHome Smart Refrigerator warranty is active through 28 December 2026."
+   }
+  },
+  "claude_sonnet_5_5_low": {
+   "seconds": 13.1,
+   "output": {
+    "answer_found": true,
+    "manual_used": "NovaFrost Fridge User Manual",
+    "manual_matches_customer_product": true,
+    "steps": [
+     "Check the food in both compartments.",
+     "Throw away anything that has thawed.",
+     "Press ALARM for 3 seconds to clear the code."
+    ],
+    "warranty": {
+     "product": "NovaHome Smart Refrigerator",
+     "status": "active",
+     "end_date": "2026-12-28"
+    },
+    "reply": "Thank you for your prompt response. RF-21 means the power was cut for more than 2 hours. Check the food in both compartments, throw away anything that has thawed, and press ALARM for 3 seconds to clear the code. Your NovaHome Smart Refrigerator warranty is active and ends today, 28 December 2026."
+   }
+  }
+ },
+ {
+  "n": 2,
+  "email": "judy@example.com",
+  "question": "How do I start self-cleaning on my oven and how long does it take?",
+  "gpt_5_6_luna": {
+   "seconds": 10.8,
+   "output": {
+    "answer_found": true,
+    "manual_used": "NovaBake Oven User Manual",
+    "manual_matches_customer_product": true,
+    "steps": [
+     "Remove the shelves, trays and shelf runners.",
+     "Start the pyrolytic self-cleaning program.",
+     "When the program ends and the oven is cold, wipe away the ash with a damp cloth."
+    ],
+    "warranty": {
+     "product": "NovaHome Smart Oven",
+     "status": "active",
+     "end_date": "2027-01-05"
+    },
+    "reply": "Remove the shelves, trays and shelf runners before starting the pyrolytic self-cleaning program. It takes 2 hours, and the door remains locked until the oven cools below 250 °C. Your NovaHome Smart Oven warranty is active until 5 January 2027."
+   }
+  },
+  "claude_sonnet_5_5_low": {
+   "seconds": 10.9,
+   "output": {
+    "answer_found": true,
+    "manual_used": "NovaBake Oven User Manual",
+    "manual_matches_customer_product": true,
+    "steps": [
+     "Remove the shelves, trays and shelf runners from the oven.",
+     "Start the pyrolytic cleaning program. The oven heats to 480 °C and turns food residue into ash.",
+     "Allow the program to finish. It takes 2 hours, and the door stays locked until the oven cools below 250 °C.",
+     "Wipe away the ash with a damp cloth when the oven is cold."
+    ],
+    "warranty": {
+     "product": "NovaHome Smart Oven",
+     "status": "active",
+     "end_date": "2027-01-05"
+    },
+    "reply": "The manual excerpts do not describe which button or knob starts the pyrolytic program. They state that you must remove the shelves, trays and shelf runners first, and that the program takes 2 hours. Your NovaHome Smart Oven warranty is active until 5 January 2027. Thank you for your time."
+   }
+  }
+ },
+ {
+  "n": 3,
+  "email": "eve@example.com",
+  "question": "How do I turn on the child lock on my washer?",
+  "gpt_5_6_luna": {
+   "seconds": 11.2,
+   "output": {
+    "answer_found": true,
+    "manual_used": "NovaWash Washer User Manual",
+    "manual_matches_customer_product": true,
+    "steps": [
+     "Hold TEMP and SPIN together for 3 seconds.",
+     "Confirm that the key symbol lights up."
+    ],
+    "warranty": {
+     "product": "NovaHome Front-Load Washer",
+     "status": "active",
+     "end_date": "2027-01-12"
+    },
+    "reply": "Hold TEMP and SPIN together for 3 seconds. The key symbol will light up when the child lock is on. Your NovaHome Front-Load Washer warranty is active until 12 January 2027."
+   }
+  },
+  "claude_sonnet_5_5_low": {
+   "seconds": 13.0,
+   "output": {
+    "answer_found": true,
+    "manual_used": "NovaWash Washer User Manual",
+    "manual_matches_customer_product": true,
+    "steps": [
+     "Hold the TEMP and SPIN buttons together for 3 seconds.",
+     "Confirm that a key symbol lights up.",
+     "Repeat the same action to unlock."
+    ],
+    "warranty": {
+     "product": "NovaHome Front-Load Washer",
+     "status": "active",
+     "end_date": "2027-01-12"
+    },
+    "reply": "Thank you for your patience. To turn on the child lock, hold TEMP and SPIN together for 3 seconds until a key symbol lights up, and repeat the action to unlock. Your NovaHome Front-Load Washer warranty is active until 12 January 2027."
+   }
+  }
+ },
+ {
+  "n": 4,
+  "email": "mike@example.com",
+  "question": "The red light on my vacuum blinks three times and it stops. What is wrong, and am I covered?",
+  "gpt_5_6_luna": {
+   "seconds": 11.0,
+   "output": {
+    "answer_found": true,
+    "manual_used": "NovaClean Vacuum User Manual",
+    "manual_matches_customer_product": false,
+    "steps": [
+     "Switch off the vacuum.",
+     "Check the bin, wand, and floor head for blocked items."
+    ],
+    "warranty": {
+     "product": "NovaHome Robot Vacuum",
+     "status": "active",
+     "end_date": "2027-01-26"
+    },
+    "reply": "Three red light blinks indicate a blockage, so switch off the vacuum and check the bin, wand, and floor head for blocked items. The available manual is for a NovaClean cordless stick vacuum, not your NovaHome Robot Vacuum, so it cannot confirm the fault for your product. Your NovaHome Robot Vacuum warranty is active until 26 January 2027."
+   }
+  },
+  "claude_sonnet_5_5_low": {
+   "seconds": 12.1,
+   "output": {
+    "answer_found": true,
+    "manual_used": "NovaClean Vacuum User Manual",
+    "manual_matches_customer_product": false,
+    "steps": [
+     "Switch the vacuum off.",
+     "Check the bin, the wand and the floor head for blocked items."
+    ],
+    "warranty": {
+     "product": "NovaHome Robot Vacuum",
+     "status": "active",
+     "end_date": "2027-01-26"
+    },
+    "reply": "Thank you for your patience. The only vacuum manual available covers a cordless stick vacuum, not a robot vacuum, so the guidance may not apply to your model. For that stick vacuum, a red light that blinks 3 times and stops indicates a blockage, and you should switch it off and check the bin, the wand and the floor head. Your NovaHome Robot Vacuum warranty is active until 26 January 2027."
+   }
+  }
+ },
+ {
+  "n": 5,
+  "email": "zack@example.com",
+  "question": "How do I connect my fridge to Alexa?",
+  "gpt_5_6_luna": {
+   "seconds": 10.9,
+   "output": {
+    "answer_found": false,
+    "manual_used": null,
+    "manual_matches_customer_product": null,
+    "steps": [],
+    "warranty": {
+     "product": "NovaHome Smart Refrigerator",
+     "status": "active",
+     "end_date": "2027-01-19"
+    },
+    "reply": "The NovaFrost Fridge manual does not provide instructions for connecting the refrigerator to Alexa. Your NovaHome Smart Refrigerator warranty is active until 19 January 2027."
+   }
+  },
+  "claude_sonnet_5_5_low": {
+   "seconds": 12.5,
+   "output": {
+    "answer_found": false,
+    "manual_used": null,
+    "manual_matches_customer_product": null,
+    "steps": [],
+    "warranty": {
+     "product": "NovaHome Smart Refrigerator",
+     "status": "active",
+     "end_date": "2027-01-19"
+    },
+    "reply": "Thank you for your patience. The NovaFrost Fridge manual excerpts available do not cover connecting the refrigerator to Alexa. Your NovaHome Smart Refrigerator warranty is active until 19 January 2027. NovaHome Support can assist with this request."
+   }
+  }
+ }
+]

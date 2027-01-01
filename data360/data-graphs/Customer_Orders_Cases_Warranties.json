@@ -1,0 +1,550 @@
+{
+  "dataspaceName": "default",
+  "description": "",
+  "developerName": "Customer_Orders_Cases_Warranti",
+  "dgObject": {
+    "dataGraphSourceDevName": "Customer_Orders_Cases_Warranti_Individual",
+    "developerName": "ssot__Individual__dlm",
+    "fields": [
+      {
+        "dataGraphFieldDevName": "Customer_Orders_Cases_Warranti_sdOlWedA",
+        "dataType": "STRING",
+        "developerName": "ssot__FirstName__c",
+        "isProjected": "true",
+        "keyCol": "false",
+        "keyQualifierName": "",
+        "length": "1",
+        "lookupCol": "false",
+        "usageTag": "NONE"
+      },
+      {
+        "dataGraphFieldDevName": "Customer_Orders_Cases_Warranti_FMvWyDdS",
+        "dataType": "STRING",
+        "developerName": "ssot__Id__c",
+        "isProjected": "true",
+        "keyCol": "true",
+        "keyQualifierName": "KQ_Id__c",
+        "length": "1",
+        "lookupCol": "false",
+        "usageTag": "NONE"
+      },
+      {
+        "dataGraphFieldDevName": "Customer_Orders_Cases_Warranti_TzvQkVfK",
+        "dataType": "STRING",
+        "developerName": "KQ_Id__c",
+        "isProjected": "true",
+        "keyCol": "false",
+        "keyQualifierName": "",
+        "length": "1",
+        "lookupCol": "false",
+        "usageTag": "KEY_QUALIFIER"
+      },
+      {
+        "dataGraphFieldDevName": "Customer_Orders_Cases_Warranti_LkcQqxnx",
+        "dataType": "STRING",
+        "developerName": "ssot__LastName__c",
+        "isProjected": "true",
+        "keyCol": "false",
+        "keyQualifierName": "",
+        "length": "1",
+        "lookupCol": "false",
+        "usageTag": "NONE"
+      }
+    ],
+    "filterCriteria": "",
+    "memberDmoName": "Dg_hBoj_9pFg70000002LJhEAM_FRAGMENT__dlm",
+    "paths": [],
+    "recencyCriteria": [],
+    "relatedObjects": [
+      {
+        "dataGraphSourceDevName": "Customer_Orders_Cases_Warranti_SalesOrder",
+        "developerName": "ssot__SalesOrder__dlm",
+        "fields": [
+          {
+            "dataGraphFieldDevName": "Customer_Orders_Cases_Warranti_WwQFeRrU",
+            "dataType": "DATE_TIME",
+            "developerName": "ssot__CreatedDate__c",
+            "isProjected": "true",
+            "keyCol": "false",
+            "keyQualifierName": "",
+            "length": "1",
+            "lookupCol": "false",
+            "usageTag": "NONE"
+          },
+          {
+            "dataGraphFieldDevName": "Customer_Orders_Cases_Warranti_gInkQpQe",
+            "dataType": "NUMBER",
+            "developerName": "ssot__GrandTotalAmount__c",
+            "isProjected": "true",
+            "keyCol": "false",
+            "keyQualifierName": "",
+            "length": "1",
+            "lookupCol": "false",
+            "usageTag": "NONE"
+          },
+          {
+            "dataGraphFieldDevName": "Customer_Orders_Cases_Warranti_WURJUzsw",
+            "dataType": "STRING",
+            "developerName": "KQ_Id__c",
+            "isProjected": "true",
+            "keyCol": "false",
+            "keyQualifierName": "",
+            "length": "1",
+            "lookupCol": "false",
+            "usageTag": "KEY_QUALIFIER"
+          },
+          {
+            "dataGraphFieldDevName": "Customer_Orders_Cases_Warranti_VnHJuVeP",
+            "dataType": "STRING",
+            "developerName": "KQ_SoldToCustomerId__c",
+            "isProjected": "true",
+            "keyCol": "false",
+            "keyQualifierName": "",
+            "length": "1",
+            "lookupCol": "false",
+            "usageTag": "KEY_QUALIFIER"
+          },
+          {
+            "dataGraphFieldDevName": "Customer_Orders_Cases_Warranti_HPvItSIK",
+            "dataType": "STRING",
+            "developerName": "ssot__OrderNumber__c",
+            "isProjected": "true",
+            "keyCol": "false",
+            "keyQualifierName": "",
+            "length": "1",
+            "lookupCol": "false",
+            "usageTag": "NONE"
+          },
+          {
+            "dataGraphFieldDevName": "Customer_Orders_Cases_Warranti_TxDiPTgG",
+            "dataType": "DATE_TIME",
+            "developerName": "ssot__OrderStartDate__c",
+            "isProjected": "true",
+            "keyCol": "false",
+            "keyQualifierName": "",
+            "length": "1",
+            "lookupCol": "false",
+            "usageTag": "NONE"
+          },
+          {
+            "dataGraphFieldDevName": "Customer_Orders_Cases_Warranti_GOJWaCPu",
+            "dataType": "STRING",
+            "developerName": "ssot__Id__c",
+            "isProjected": "true",
+            "keyCol": "true",
+            "keyQualifierName": "KQ_Id__c",
+            "length": "1",
+            "lookupCol": "false",
+            "usageTag": "NONE"
+          },
+          {
+            "dataGraphFieldDevName": "Customer_Orders_Cases_Warranti_RHpvjKvL",
+            "dataType": "STRING",
+            "developerName": "ssot__SoldToCustomerId__c",
+            "isProjected": "true",
+            "keyCol": "false",
+            "keyQualifierName": "KQ_SoldToCustomerId__c",
+            "length": "1",
+            "lookupCol": "false",
+            "usageTag": "NONE"
+          }
+        ],
+        "filterCriteria": "",
+        "memberDmoName": "Dg_eSFc_9pFg70000002LJiEAM_FRAGMENT__dlm",
+        "paths": [
+          {
+            "cardinality": "OneToMany",
+            "fieldName": "ssot__SoldToCustomerId__c",
+            "parentFieldName": "ssot__Id__c"
+          }
+        ],
+        "recencyCriteria": [
+          {
+            "fieldName": "ssot__CreatedDate__c",
+            "value": "7",
+            "valueType": "time",
+            "valueUnit": "DAY"
+          },
+          {
+            "fieldName": "ssot__CreatedDate__c",
+            "value": "10",
+            "valueType": "record",
+            "valueUnit": "record"
+          }
+        ],
+        "relatedObjects": [],
+        "type": "Standard"
+      },
+      {
+        "dataGraphSourceDevName": "Customer_Orders_Cases_Warranti_Case",
+        "developerName": "ssot__Case__dlm",
+        "fields": [
+          {
+            "dataGraphFieldDevName": "Customer_Orders_Cases_Warranti_Case_Id",
+            "dataType": "STRING",
+            "developerName": "ssot__Id__c",
+            "isProjected": "true",
+            "keyCol": "true",
+            "keyQualifierName": "KQ_Id__c",
+            "length": "1",
+            "lookupCol": "false",
+            "usageTag": "NONE"
+          },
+          {
+            "dataGraphFieldDevName": "Customer_Orders_Cases_Warranti_BxmkRhMZ",
+            "dataType": "STRING",
+            "developerName": "ssot__CaseNumber__c",
+            "isProjected": "true",
+            "keyCol": "false",
+            "keyQualifierName": "",
+            "length": "1",
+            "lookupCol": "false",
+            "usageTag": "NONE"
+          },
+          {
+            "dataGraphFieldDevName": "Customer_Orders_Cases_Warranti_PmQYprWA",
+            "dataType": "STRING",
+            "developerName": "ssot__CaseStatusId__c",
+            "isProjected": "true",
+            "keyCol": "false",
+            "keyQualifierName": "",
+            "length": "1",
+            "lookupCol": "false",
+            "usageTag": "NONE"
+          },
+          {
+            "dataGraphFieldDevName": "Customer_Orders_Cases_Warranti_VuHEBJPf",
+            "dataType": "STRING",
+            "developerName": "ssot__IsClosed__c",
+            "isProjected": "true",
+            "keyCol": "false",
+            "keyQualifierName": "",
+            "length": "1",
+            "lookupCol": "false",
+            "usageTag": "NONE"
+          },
+          {
+            "dataGraphFieldDevName": "Customer_Orders_Cases_Warranti_OaAGXQtb",
+            "dataType": "DATE_TIME",
+            "developerName": "ssot__CreatedDate__c",
+            "isProjected": "true",
+            "keyCol": "false",
+            "keyQualifierName": "",
+            "length": "1",
+            "lookupCol": "false",
+            "usageTag": "NONE"
+          },
+          {
+            "dataGraphFieldDevName": "Customer_Orders_Cases_Warranti_ssmhqryj",
+            "dataType": "STRING",
+            "developerName": "ssot__IndividualId__c",
+            "isProjected": "true",
+            "keyCol": "false",
+            "keyQualifierName": "KQ_IndividualId__c",
+            "length": "1",
+            "lookupCol": "false",
+            "usageTag": "NONE"
+          },
+          {
+            "dataGraphFieldDevName": "Customer_Orders_Cases_Warranti_UxqIMWDq",
+            "dataType": "STRING",
+            "developerName": "KQ_Id__c",
+            "isProjected": "true",
+            "keyCol": "false",
+            "keyQualifierName": "",
+            "length": "1",
+            "lookupCol": "false",
+            "usageTag": "KEY_QUALIFIER"
+          },
+          {
+            "dataGraphFieldDevName": "Customer_Orders_Cases_Warranti_TQgalWcq",
+            "dataType": "STRING",
+            "developerName": "KQ_IndividualId__c",
+            "isProjected": "true",
+            "keyCol": "false",
+            "keyQualifierName": "",
+            "length": "1",
+            "lookupCol": "false",
+            "usageTag": "KEY_QUALIFIER"
+          },
+          {
+            "dataGraphFieldDevName": "Customer_Orders_Cases_Warranti_AmSpOFGF",
+            "dataType": "STRING",
+            "developerName": "ssot__Subject__c",
+            "isProjected": "true",
+            "keyCol": "false",
+            "keyQualifierName": "",
+            "length": "1",
+            "lookupCol": "false",
+            "usageTag": "NONE"
+          }
+        ],
+        "filterCriteria": "",
+        "memberDmoName": "Dg_YNW0_9pFg70000002LJjEAM_FRAGMENT__dlm",
+        "paths": [
+          {
+            "cardinality": "OneToMany",
+            "fieldName": "ssot__IndividualId__c",
+            "parentFieldName": "ssot__Id__c"
+          }
+        ],
+        "recencyCriteria": [
+          {
+            "fieldName": "ssot__CreatedDate__c",
+            "value": "7",
+            "valueType": "time",
+            "valueUnit": "DAY"
+          },
+          {
+            "fieldName": "ssot__CreatedDate__c",
+            "value": "10",
+            "valueType": "record",
+            "valueUnit": "record"
+          }
+        ],
+        "relatedObjects": [],
+        "type": "Standard"
+      },
+      {
+        "dataGraphSourceDevName": "Customer_Orders_Cases_Warranti_Warranty",
+        "developerName": "Warranty__dlm",
+        "fields": [
+          {
+            "dataGraphFieldDevName": "Customer_Orders_Cases_Warranti_ZeLRWifm",
+            "dataType": "STRING",
+            "developerName": "contact_id__c",
+            "isProjected": "true",
+            "keyCol": "false",
+            "keyQualifierName": "KQ_contact_id__c",
+            "length": "1",
+            "lookupCol": "false",
+            "usageTag": "NONE"
+          },
+          {
+            "dataGraphFieldDevName": "Customer_Orders_Cases_Warranti_MPdytXbg",
+            "dataType": "STRING",
+            "developerName": "KQ_contact_id__c",
+            "isProjected": "true",
+            "keyCol": "false",
+            "keyQualifierName": "",
+            "length": "1",
+            "lookupCol": "false",
+            "usageTag": "KEY_QUALIFIER"
+          },
+          {
+            "dataGraphFieldDevName": "Customer_Orders_Cases_Warranti_kQrQiCxT",
+            "dataType": "STRING",
+            "developerName": "KQ_warranty_id__c",
+            "isProjected": "true",
+            "keyCol": "false",
+            "keyQualifierName": "",
+            "length": "1",
+            "lookupCol": "false",
+            "usageTag": "KEY_QUALIFIER"
+          },
+          {
+            "dataGraphFieldDevName": "Customer_Orders_Cases_Warranti_begTpLlm",
+            "dataType": "STRING",
+            "developerName": "product_name__c",
+            "isProjected": "true",
+            "keyCol": "false",
+            "keyQualifierName": "",
+            "length": "1",
+            "lookupCol": "false",
+            "usageTag": "NONE"
+          },
+          {
+            "dataGraphFieldDevName": "Customer_Orders_Cases_Warranti_efvpcnUJ",
+            "dataType": "STRING",
+            "developerName": "serial_number__c",
+            "isProjected": "true",
+            "keyCol": "false",
+            "keyQualifierName": "",
+            "length": "1",
+            "lookupCol": "false",
+            "usageTag": "NONE"
+          },
+          {
+            "dataGraphFieldDevName": "Customer_Orders_Cases_Warranti_KPmeXYTT",
+            "dataType": "DATE",
+            "developerName": "warranty_end_date__c",
+            "isProjected": "true",
+            "keyCol": "false",
+            "keyQualifierName": "",
+            "length": "1",
+            "lookupCol": "false",
+            "usageTag": "NONE"
+          },
+          {
+            "dataGraphFieldDevName": "Customer_Orders_Cases_Warranti_jVOzrDfj",
+            "dataType": "STRING",
+            "developerName": "warranty_id__c",
+            "isProjected": "true",
+            "keyCol": "true",
+            "keyQualifierName": "KQ_warranty_id__c",
+            "length": "1",
+            "lookupCol": "false",
+            "usageTag": "NONE"
+          },
+          {
+            "dataGraphFieldDevName": "Customer_Orders_Cases_Warranti_VOgdqlJM",
+            "dataType": "STRING",
+            "developerName": "warranty_number__c",
+            "isProjected": "true",
+            "keyCol": "false",
+            "keyQualifierName": "",
+            "length": "1",
+            "lookupCol": "false",
+            "usageTag": "NONE"
+          }
+        ],
+        "filterCriteria": "",
+        "memberDmoName": "Dg_F9sL_9pFg70000002LJkEAM_FRAGMENT__dlm",
+        "paths": [
+          {
+            "cardinality": "OneToMany",
+            "fieldName": "contact_id__c",
+            "parentFieldName": "ssot__Id__c"
+          }
+        ],
+        "recencyCriteria": [],
+        "relatedObjects": [],
+        "type": "Custom"
+      }
+    ],
+    "type": "Standard"
+  },
+  "extendedProperties": {},
+  "idDmoName": "Customer_Orders_Cases_W_1797781387669_ID__dlm",
+  "idsDmo": {
+    "developerName": "Customer_Orders_Cases_W_1797781387669_ID__dlm",
+    "fields": [
+      {
+        "capabilities": [],
+        "dataType": "STRING",
+        "developerName": "DataSourceObject__c"
+      },
+      {
+        "capabilities": [
+          6
+        ],
+        "dataType": "STRING",
+        "developerName": "KQ_object_key__c"
+      },
+      {
+        "capabilities": [],
+        "dataType": "STRING",
+        "developerName": "InternalOrganization__c"
+      },
+      {
+        "capabilities": [
+          1
+        ],
+        "dataType": "STRING",
+        "developerName": "object_name__c"
+      },
+      {
+        "capabilities": [
+          2
+        ],
+        "dataType": "STRING",
+        "developerName": "object_key__c"
+      },
+      {
+        "capabilities": [],
+        "dataType": "STRING",
+        "developerName": "cdp_sys_SourceVersion__c"
+      },
+      {
+        "capabilities": [],
+        "dataType": "STRING",
+        "developerName": "KQ_object_name__c"
+      },
+      {
+        "capabilities": [
+          4
+        ],
+        "dataType": "STRING",
+        "developerName": "root__c"
+      },
+      {
+        "capabilities": [],
+        "dataType": "STRING",
+        "developerName": "KQ_root__c"
+      },
+      {
+        "capabilities": [],
+        "dataType": "STRING",
+        "developerName": "DataSource__c"
+      }
+    ]
+  },
+  "primaryObjectName": "ssot__Individual__dlm",
+  "primaryObjectType": "Standard",
+  "status": "Ready",
+  "valuesDmo": {
+    "developerName": "Customer_Orders_Case_1797781388369_VALUE__dlm",
+    "fields": [
+      {
+        "capabilities": [],
+        "dataType": "STRING",
+        "developerName": "InternalOrganization__c"
+      },
+      {
+        "capabilities": [],
+        "dataType": "STRING",
+        "developerName": "DataSourceObject__c"
+      },
+      {
+        "capabilities": [],
+        "dataType": "DATE_TIME",
+        "developerName": "last_engagement_time__c"
+      },
+      {
+        "capabilities": [
+          3
+        ],
+        "dataType": "STRING",
+        "developerName": "json_blob__c"
+      },
+      {
+        "capabilities": [
+          4
+        ],
+        "dataType": "STRING",
+        "developerName": "version__c"
+      },
+      {
+        "capabilities": [
+          1
+        ],
+        "dataType": "STRING",
+        "developerName": "Id__c"
+      },
+      {
+        "capabilities": [],
+        "dataType": "STRING",
+        "developerName": "cdp_sys_SourceVersion__c"
+      },
+      {
+        "capabilities": [],
+        "dataType": "STRING",
+        "developerName": "DataSource__c"
+      },
+      {
+        "capabilities": [
+          2
+        ],
+        "dataType": "STRING",
+        "developerName": "KQ_Id__c"
+      },
+      {
+        "capabilities": [],
+        "dataType": "DATE_TIME",
+        "developerName": "last_refreshed_on__c"
+      }
+    ]
+  },
+  "valuesDmoName": "Customer_Orders_Case_1797781388369_VALUE__dlm",
+  "version": "0"
+}

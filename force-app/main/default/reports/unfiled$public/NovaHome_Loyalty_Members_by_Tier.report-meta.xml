@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Report xmlns="http://soap.sforce.com/2006/04/metadata">
+    <chart>
+        <backgroundColor1>#FFFFFF</backgroundColor1>
+        <backgroundColor2>#FFFFFF</backgroundColor2>
+        <backgroundFadeDir>Diagonal</backgroundFadeDir>
+        <chartSummaries>
+            <axisBinding>y</axisBinding>
+            <column>RowCount</column>
+        </chartSummaries>
+        <chartType>HorizontalBar</chartType>
+        <enableHoverLabels>true</enableHoverLabels>
+        <expandOthers>true</expandOthers>
+        <groupingColumn>UnifiedssotIndividualNova__dlm.Membership_Tier__c</groupingColumn>
+        <location>CHART_TOP</location>
+        <showAxisLabels>true</showAxisLabels>
+        <showPercentage>false</showPercentage>
+        <showTotal>false</showTotal>
+        <showValues>true</showValues>
+        <size>Medium</size>
+        <summaryAxisRange>Auto</summaryAxisRange>
+        <textColor>#000000</textColor>
+        <textSize>12</textSize>
+        <title>Members by tier</title>
+        <titleColor>#000000</titleColor>
+        <titleSize>18</titleSize>
+    </chart>
+    <columns>
+        <field>UnifiedssotIndividualNova__dlm.ssot__FirstName__c</field>
+    </columns>
+    <columns>
+        <field>UnifiedssotIndividualNova__dlm.ssot__LastName__c</field>
+    </columns>
+    <columns>
+        <field>UnifiedssotIndividualNova__dlm.Member_Status__c</field>
+    </columns>
+    <columns>
+        <field>UnifiedssotIndividualNova__dlm.Membership_Start_Date__c</field>
+    </columns>
+    <columns>
+        <aggregateTypes>Sum</aggregateTypes>
+        <field>UnifiedssotIndividualNova__dlm.Loyalty_Points__c</field>
+    </columns>
+    <description>D17: unified loyalty members (NOVA ruleset) grouped by tier with total points</description>
+    <format>Summary</format>
+    <groupingsDown>
+        <dateGranularity>Day</dateGranularity>
+        <field>UnifiedssotIndividualNova__dlm.Membership_Tier__c</field>
+        <sortOrder>Asc</sortOrder>
+    </groupingsDown>
+    <isSmartTotalDisabled>false</isSmartTotalDisabled>
+    <name>NovaHome Loyalty Members by Tier</name>
+    <params>
+        <name>co</name>
+        <value>1</value>
+    </params>
+    <reportType>CustomEntity$UnifiedssotIndividualNova__dlm</reportType>
+    <showDetails>true</showDetails>
+    <showGrandTotal>true</showGrandTotal>
+    <showSubTotals>true</showSubTotals>
+    <sortColumn>UnifiedssotIndividualNova__dlm.Loyalty_Points__c</sortColumn>
+    <sortOrder>Desc</sortOrder>
+    <timeFrameFilter>
+        <dateColumn>UnifiedssotIndividualNova__dlm.Membership_Start_Date__c</dateColumn>
+        <interval>INTERVAL_CUSTOM</interval>
+    </timeFrameFilter>
+</Report>

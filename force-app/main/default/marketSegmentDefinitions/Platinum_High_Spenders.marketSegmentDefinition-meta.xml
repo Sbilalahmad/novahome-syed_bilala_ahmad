@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<MarketSegmentDefinition xmlns="http://soap.sforce.com/2006/04/metadata">
+    <includeCriteria>&lt;DbtPipeline xmlns=&quot;&quot;&gt;&lt;models&gt;&lt;model&gt;&lt;name&gt;platinum_high_spenders&lt;/name&gt;&lt;sql&gt;SELECT UnifiedssotIndividualNova__dlm.ssot__Id__c FROM UnifiedssotIndividualNova__dlm JOIN UnifiedLinkssotIndividualNova__dlm ON UnifiedLinkssotIndividualNova__dlm.UnifiedRecordId__c = UnifiedssotIndividualNova__dlm.ssot__Id__c JOIN ssot__Individual__dlm ON ssot__Individual__dlm.ssot__Id__c = UnifiedLinkssotIndividualNova__dlm.SourceRecordId__c JOIN ssot__SalesOrder__dlm ON ssot__SalesOrder__dlm.ssot__SoldToCustomerId__c = ssot__Individual__dlm.ssot__Id__c WHERE UnifiedssotIndividualNova__dlm.Membership_Tier__c = &apos;Platinum&apos; GROUP BY UnifiedssotIndividualNova__dlm.ssot__Id__c HAVING SUM(ssot__SalesOrder__dlm.ssot__GrandTotalAmount__c) &amp;gt; 5000&lt;/sql&gt;&lt;/model&gt;&lt;/models&gt;&lt;/DbtPipeline&gt;</includeCriteria>
+    <masterLabel>Platinum High Spenders</masterLabel>
+    <segmentType>DBT</segmentType>
+</MarketSegmentDefinition>
