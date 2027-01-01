@@ -50,6 +50,13 @@ In the Service Agent, the `product_help` subagent now calls `answer_with_citatio
 | How do I wash wool in my NovaWash? | Program 7, at most 2 kg, wool detergent, at most 30 °C and 800 rpm. Sources: NovaWash Washer User Manual |
 | How do I descale my NovaHome dishwasher? | The manuals do not cover it; offers a support case |
 
+Builder preview screenshots:
+
+- `docs/screenshots/d37-agent-preview-cited-answer.png`: RF-44 question. The trace shows Router → Product Help → action `answer_with_citations`, and the platform's output evaluation marks the reply **GROUNDED**. The reply ends with "Sources: NovaFrost Fridge User Manual".
+- `docs/screenshots/d37-agent-preview-unanswerable.png`: dishwasher question. The same action runs, the reply says the manuals do not cover it and offers a support case, and the evaluation is GROUNDED.
+
+Live Test on the committed, active version 3 still fails in this org with "Something went wrong" (the published-agent "Invalid Config" issue from D34). The screenshots were taken on draft version 4, made with **New Version** from version 3 with no changes. Version 4 is not committed or activated; version 3 stays live.
+
 ## 4. Golden set evaluation
 
 All 20 questions from `data360/evaluation/d32_golden_set.csv` were run through `POST /einstein/prompt-templates/Cited_Product_Answer/generations`. A second call with `isPreview: true` captured the resolved prompt, so every answer could be checked against the exact chunks it saw.
